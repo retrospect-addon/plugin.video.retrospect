@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import datetime
-import re
 
 import pytz
 
@@ -9,6 +8,7 @@ from resources.lib.helpers.languagehelper import LanguageHelper
 from resources.lib.mediaitem import MediaItem, FolderItem
 from resources.lib.helpers.datehelper import DateHelper
 from resources.lib.parserdata import ParserData
+from resources.lib.regexer import Regexer
 from resources.lib.logger import Logger
 from resources.lib.helpers.jsonhelper import JsonHelper
 from resources.lib.streams.m3u8 import M3u8
@@ -295,8 +295,8 @@ class Channel(chn_class.Channel):
         if not href:
             return None
 
-        page = re.search(r"pageNumber=(\d+)", href)
-        title = page.group(1) if page else LanguageHelper.get_localized_string(LanguageHelper.MorePages)
+        page = Regexer.do_regex(r"pageNumber=(\d+)", href)
+        title = page[0] if page else LanguageHelper.get_localized_string(LanguageHelper.MorePages)
         url = "{}{}".format(self.baseUrl, href)
 
         item = FolderItem(title, url, content_type=contenttype.EPISODES, media_type=mediatype.PAGE)
