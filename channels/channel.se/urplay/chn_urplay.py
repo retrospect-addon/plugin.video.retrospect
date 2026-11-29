@@ -250,7 +250,7 @@ class Channel(chn_class.Channel):
 
     def create_category_blocks(self, result_set: Dict) -> CreatorResult:
         title = result_set["title"]
-        description = result_set["description"]
+        description = result_set.get("description", "") or ""
         block_id = result_set["id"]
 
         folder = FolderItem(title, str(block_id), content_type=contenttype.EPISODES)
