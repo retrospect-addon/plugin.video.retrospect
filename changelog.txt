@@ -1,14 +1,13 @@
-[B]Retrospect v5.7.40 - Changelog - 2026-10-31[/B]
-Minor channel fixes for NPO Start, De Schatkamer and UR Play.
+[B]Retrospect v5.7.xx - Changelog - 2026-xx-xx[/B]
+t.b.d.
 
 [B]Framework related[/B]
-* Updated: RSCHelper parsers to understand multiline (byte length) data.
+_None_
 
 [B]GUI/Settings/Language related[/B]
 _None_
 
 [B]Channel related[/B]
-* Fixed: De Schatkamer channel due to React.js changes.
-* Fixed: TV Guide playback for NPO Start (See #2000).
-* Fixed: NPO Listing (Fixes #2000).
-* Fixed: UR Play listings (Fixes #2001).
+* Fixed: NPO Single Videos.
+* Fixed: RegioGroei API issues (See #2006).
+* Fixed: UR Play category listing (See #2007).
