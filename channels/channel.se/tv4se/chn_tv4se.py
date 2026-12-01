@@ -553,7 +553,12 @@ class Channel(chn_class.Channel):
         results = JsonHelper("[]")
 
         data = JsonHelper(data)
-        for cat, result in data.get_value("data", "panelSearch", "data").items():
+        search_data = data.get_value("data", "panelSearch", "data")
+        if not search_data:
+            Logger.warning("TV4 SE search returned no data (likely network/DNS error)")
+            return results, items
+
+        for cat, result in search_data.items():
             result_items = result["content"]["items"]
             results.json += result_items
 
