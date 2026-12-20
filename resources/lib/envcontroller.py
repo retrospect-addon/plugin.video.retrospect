@@ -214,7 +214,7 @@ class EnvController:
                 time=10000,
                 logger=Logger
             )
-        except:
+        except Exception:
             Logger.error("Error showing Widevine update notification", exc_info=True)
 
     @staticmethod
