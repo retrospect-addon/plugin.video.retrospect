@@ -4,7 +4,6 @@ import os
 import sys
 import time
 import struct
-import json
 
 import xbmc
 import xbmcaddon
@@ -82,8 +81,6 @@ class EnvController:
             info_string = "%s\n%s: %s" % (info_string, "TranslatePath", translate_path_method)
             info_string = "%s\n%s: %s" % (info_string, "Encoding", sys.getdefaultencoding())
             info_string = "%s\n%s: %s" % (info_string, "Widevine Path", self.widevine_lib())
-            widevine_version = self.get_widevine_version()
-            info_string = "%s\n%s: %s" % (info_string, "Widevine Version", widevine_version if widevine_version else "<unknown>")
             info_string = "%s\n%s: %s" % (info_string, "TextureMode", config.textureMode)
 
             if config.textureUrl:
@@ -159,47 +156,11 @@ class EnvController:
             Logger.error("Error determining Widevine lib path.", exc_info=True)
             return "<error>"
 
-    def get_widevine_version(self):
-        """ Retrieve the Widevine CDM version from manifest.json.
-
-        :return: Version string or None if not found
-        :rtype: str|None
-
-        """
-
-        try:
-            input_stream_adaptive_id = 'inputstream.adaptive'
-            if not xbmc.getCondVisibility('System.HasAddon("{}")'.format(input_stream_adaptive_id)):
-                return None
-
-            addon = xbmcaddon.Addon(input_stream_adaptive_id)
-            decrypter_path_from_settings = addon.getSetting('DECRYPTERPATH')
-            if decrypter_path_from_settings:
-                cdm_path = translatePath(decrypter_path_from_settings)
-            else:
-                cdm_path = os.path.join(translatePath("special://home/"), "cdm")
-
-            manifest_path = os.path.join(cdm_path, "manifest.json")
-            if not os.path.isfile(manifest_path):
-                Logger.debug("Widevine manifest.json not found at: %s", manifest_path)
-                return None
-
-            with open(manifest_path, 'r') as f:
-                manifest = json.load(f)
-
-            version = manifest.get("version")
-            if version:
-                Logger.debug("Found Widevine CDM version: %s", version)
-                return version
-            else:
-                Logger.debug("Widevine manifest.json missing version field")
-                return None
-        except Exception as e:
-            Logger.error("Error reading Widevine version: %s", str(e))
-            return None
-
     def check_widevine_compatibility(self, show_notification=True):
         """ Check if Widevine CDM version is compatible with current inputstream.adaptive.
+
+        Version detection and comparison are delegated to inputstreamhelper. This
+        method only handles the Retrospect specific UI/UX.
 
         :param bool show_notification: Whether to show a Kodi notification if incompatible
         :return: True if compatible, False if incompatible or unknown
@@ -207,48 +168,36 @@ class EnvController:
 
         """
 
-        version = self.get_widevine_version()
-        if not version:
-            Logger.warning("Unable to determine Widevine CDM version")
-            return True  # Don't block if we can't determine version
+        try:
+            import inputstreamhelper
 
-        if self._version_compare(version, self.MIN_WIDEVINE_VERSION) < 0:
-            Logger.warning("Widevine CDM version %s is older than recommended minimum %s",
-                           version, self.MIN_WIDEVINE_VERSION)
+            if not hasattr(inputstreamhelper.Helper, "get_current_wv"):
+                Logger.debug("Installed inputstreamhelper does not support Widevine version detection")
+                return True
 
-            if show_notification:
-                self._show_widevine_update_notification(version)
+            _, version = inputstreamhelper.Helper.get_current_wv()
+            if not version or version == "0":
+                Logger.debug("Unable to determine Widevine CDM version via inputstreamhelper")
+                return True
 
-            return False
+            minimum = self.MIN_WIDEVINE_VERSION
+            if inputstreamhelper.parse_version(version) < inputstreamhelper.parse_version(minimum):
+                Logger.warning("Widevine CDM version %s is older than recommended minimum %s",
+                               version, minimum)
 
-        Logger.info("Widevine CDM version %s meets minimum requirement %s",
-                    version, self.MIN_WIDEVINE_VERSION)
-        return True
+                if show_notification:
+                    self._show_widevine_update_notification(version)
 
-    def _version_compare(self, v1, v2):
-        """ Compare two version strings.
+                return False
 
-        :return: -1 if v1 < v2, 0 if v1 == v2, 1 if v1 > v2
-        :rtype: int
-
-        """
-
-        def normalize(v):
-            return [int(x) for x in v.split(".")]
-
-        n1 = normalize(v1)
-        n2 = normalize(v2)
-
-        # Pad shorter version with zeros
-        max_len = max(len(n1), len(n2))
-        n1.extend([0] * (max_len - len(n1)))
-        n2.extend([0] * (max_len - len(n2)))
-
-        if n1 < n2:
-            return -1
-        elif n1 > n2:
-            return 1
-        return 0
+            Logger.info("Widevine CDM version %s meets minimum requirement %s", version, minimum)
+            return True
+        except ImportError:
+            Logger.debug("inputstreamhelper is not available")
+            return True
+        except Exception:
+            Logger.warning("Error checking Widevine CDM compatibility", exc_info=True)
+            return True
 
     def _show_widevine_update_notification(self, current_version):
         """ Show a notification suggesting Widevine update. """
