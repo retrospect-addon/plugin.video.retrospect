@@ -4,15 +4,15 @@ msgstr ""
 "Project-Id-Version: Retrospect Add-on\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2025-11-27 12:13+0000\n"
-"Last-Translator: Kai Sommerfeld <ksooo@users.noreply.kodi.weblate.cloud>\n"
+"PO-Revision-Date: 2026-12-17 12:44+0000\n"
+"Last-Translator: enterthedragon <julian@hotmail.de>\n"
 "Language-Team: German <https://kodi.weblate.cloud/projects/kodi-add-ons-video/plugin-video-retrospect/de_de/>\n"
 "Language: de_de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Retrospect allows you to watch re-runs/catch-ups of TV shows made available via their official broadcasters."
@@ -24,7 +24,7 @@ msgstr "Retrospect nutzt die offiziellen Websites und frei verfügbaren Streams 
 
 msgctxt "Addon Disclaimer"
 msgid "Retrospect is provided as is. We do not take any responsibility for possible (but highly unlikely) damage caused to your system. Nor do we take responsibility for the content that can be watched using this add-on or any consequences of using this add-on to watch content via the content providers' platforms."
-msgstr ""
+msgstr "Retrospect wird ohne Gewähr bereitgestellt. Wir übernehmen keinerlei Verantwortung für mögliche (aber äußerst unwahrscheinliche) Schäden an deinem System. Ebenso wenig übernehmen wir die Verantwortung für Inhalte, die mit diesem Addon angesehen werden können, oder für Folgen, die sich aus der Nutzung dieses Addons zum Ansehen von Inhalten über die Plattformen der Anbieter ergeben."
 
 msgctxt "#30000"
 msgid "Stream Quality"
@@ -32,7 +32,7 @@ msgstr "Stream-Qualität"
 
 msgctxt "#30001"
 msgid "Low"
-msgstr ""
+msgstr "Niedrig"
 
 msgctxt "#30002"
 msgid "Medium"
@@ -56,11 +56,11 @@ msgstr "Alpha/Beta"
 
 msgctxt "#30007"
 msgid "via other add-on"
-msgstr ""
+msgstr "über anderes Addon"
 
 msgctxt "#30008"
 msgid "Retrospect"
-msgstr ""
+msgstr "Retrospect"
 
 msgctxt "#30009"
 msgid "General"
@@ -72,23 +72,23 @@ msgstr "Kanäle"
 
 msgctxt "#30011"
 msgid "Requires restart of Retrospect to take effect."
-msgstr ""
+msgstr "Erfordert einen Neustart von Retrospect, um wirksam zu werden."
 
 msgctxt "#30012"
 msgid "Login Failed"
-msgstr ""
+msgstr "Anmeldung fehlgeschlagen"
 
 msgctxt "#30013"
 msgid "Could not log on to the selected channel."
-msgstr ""
+msgstr "Anmeldung beim ausgewählten Sender nicht möglich."
 
 msgctxt "#30015"
 msgid "via missing add-on"
-msgstr ""
+msgstr "über fehlendes Addon"
 
 msgctxt "#30016"
 msgid "Sort by"
-msgstr ""
+msgstr "Sortieren nach"
 
 msgctxt "#30017"
 msgid "Name"
@@ -100,27 +100,27 @@ msgstr "Datum"
 
 msgctxt "#30019"
 msgid "Show DRM/Paid warning before playback"
-msgstr ""
+msgstr "DRM-/Bezahlinhalt-Warnung vor der Wiedergabe anzeigen"
 
 msgctxt "#30020"
 msgid "Maximum Stream Bitrate [COLOR=gray](0=disabled)[/COLOR]"
-msgstr ""
+msgstr "Maximale Stream-Bitrate [COLOR=gray](0 = deaktiviert)[/COLOR]"
 
 msgctxt "#30021"
 msgid "Enable subtitles by default when available"
-msgstr ""
+msgstr "Untertitel standardmäßig aktivieren, wenn verfügbar"
 
 msgctxt "#30022"
 msgid "If available"
-msgstr ""
+msgstr "Falls verfügbar"
 
 msgctxt "#30023"
 msgid "Never show"
-msgstr ""
+msgstr "Nie anzeigen"
 
 msgctxt "#30024"
 msgid "Recent"
-msgstr ""
+msgstr "Aktuell"
 
 msgctxt "#30025"
 msgid "None"
@@ -128,15 +128,15 @@ msgstr "Keine"
 
 msgctxt "#30026"
 msgid "Group list if it exceeds # folders"
-msgstr ""
+msgstr "Liste gruppieren, wenn mehr als # Ordner vorhanden sind"
 
 msgctxt "#30027"
 msgid "Autorun Retrospect on Kodi start"
-msgstr ""
+msgstr "Retrospect beim Start von Kodi automatisch starten"
 
 msgctxt "#30028"
 msgid "Proxy"
-msgstr ""
+msgstr "Proxy"
 
 msgctxt "#30029"
 msgid "Server"
@@ -148,19 +148,19 @@ msgstr "Port"
 
 msgctxt "#30031"
 msgid "Cache HTTP(S) requests"
-msgstr ""
+msgstr "HTTP(S)-Anfragen zwischenspeichern"
 
 msgctxt "#30032"
 msgid "Channel Settings"
-msgstr ""
+msgstr "Sendereinstellungen"
 
 msgctxt "#30033"
 msgid "Expires at"
-msgstr ""
+msgstr "Läuft ab am"
 
 msgctxt "#30034"
 msgid "No channel selected"
-msgstr ""
+msgstr "Kein Sender ausgewählt"
 
 msgctxt "#30035"
 msgid "Username"
@@ -172,15 +172,15 @@ msgstr "Passwort"
 
 msgctxt "#30037"
 msgid "Use 'Up Next' to play next episode"
-msgstr ""
+msgstr "„Up Next“ zum Abspielen der nächsten Episode verwenden"
 
 msgctxt "#30038"
 msgid "'Up Next' add-on settings"
-msgstr ""
+msgstr "Einstellungen des „Up Next“-Addons"
 
 msgctxt "#30039"
 msgid "Up Next integration"
-msgstr ""
+msgstr "Up-Next-Integration"
 
 msgctxt "#30040"
 msgid "Channels"
@@ -188,7 +188,7 @@ msgstr "Kanäle"
 
 msgctxt "#30041"
 msgid "Show \"All Favourites\" in main Channel listing"
-msgstr ""
+msgstr "„Alle Favoriten“ in der Hauptsenderliste anzeigen"
 
 msgctxt "#30042"
 msgid "Enabled"
@@ -196,52 +196,52 @@ msgstr "Aktiviert"
 
 msgctxt "#30043"
 msgid "Folder prefix"
-msgstr ""
+msgstr "Ordnerpräfix"
 
 msgctxt "#30044"
 msgid "Kodi update required"
-msgstr ""
+msgstr "Kodi-Update erforderlich"
 
 msgctxt "#30045"
 msgid "This feature of Retrospect requires a more recent version of Kodi. Please install the most recent version of your current Kodi build. Depending on your installation this can either be a 'stable' or 'nightly' build."
-msgstr ""
+msgstr "Diese Funktion von Retrospect erfordert eine neuere Kodi-Version. Bitte installiere die aktuellste Version deines Kodi-Builds. Je nach Installation kann das ein „Stable“- oder ein „Nightly“-Build sein."
 
 msgctxt "#30046"
 msgid "DRM/Geo-blocked/Premium filters"
-msgstr ""
+msgstr "DRM-/Geoblocking-/Premium-Filter"
 
 msgctxt "#30047"
 msgid "Cannot playback this YouTube Video because the Kodi YouTube add-on is missing."
-msgstr ""
+msgstr "Dieses YouTube-Video kann nicht abgespielt werden, da das Kodi-YouTube-Addon fehlt."
 
 # empty string with id 30047
 msgctxt "#30048"
 msgid "Log level"
-msgstr ""
+msgstr "Protokollstufe"
 
 msgctxt "#30049"
 msgid "Premium/Paid"
-msgstr ""
+msgstr "Premium / Kostenpflichtig"
 
 msgctxt "#30050"
 msgid "DRM Protected"
-msgstr ""
+msgstr "DRM-geschützt"
 
 msgctxt "#30051"
 msgid "Hidden item"
-msgstr ""
+msgstr "Ausgeblendeter Eintrag"
 
 msgctxt "#30052"
 msgid "Send usage statistics"
-msgstr ""
+msgstr "Nutzungsstatistiken senden"
 
 msgctxt "#30053"
 msgid "Appearance"
-msgstr ""
+msgstr "Darstellung"
 
 msgctxt "#30054"
 msgid "[COLOR gold][B]The Retrospect Password Vault[/B][/COLOR][CR]'The Vault' enables storing sensitive data in a more secure way. How does this work:[CR][CR]* The users selects a simple Vault PIN that is used as the main code for accessing the Vault data.[CR]* This PIN can be rather simple and short and easy to remember: for example 3145.[CR]* That PIN is then used to generate a much stronger and complexer encryption key using Scrypt.[CR]* As a user you will not need to know this complex key.[CR][CR][COLOR gold][B]Storing sensitive data[/B][/COLOR][CR]Whenever sensitive data is being [B]stored[/B]:[CR][CR]* The user will be asked for their PIN first.[CR]* After a correct PIN the actual data to store will be asked.[CR][CR][COLOR gold][B]Retrieving sensitive data[/B][/COLOR][CR]Whenever sensitive data is being [B]retrieved[/B]:[CR][CR]* The user will only be asked for their PIN.[CR]* That PIN is then used to securely fetch the actual data.[CR][CR][COLOR gold][B]Resetting the Vault[/B][/COLOR][CR]If a user has forgotten the PIN, there is no way of recovering the data. The only solution is to reset the Vault and pick a new PIN and generate a new Vault Key. [B]This will invalidate all encrypted data[/B]. This data must be entered again."
-msgstr ""
+msgstr "[COLOR gold][B]Der Retrospect-Passwort-Tresor[/B][/COLOR][CR]„The Vault“ ermöglicht es, sensible Daten sicherer zu speichern. So funktioniert es:[CR][CR]* Du wählst eine einfache Tresor-PIN, die als Hauptcode für den Zugriff auf die Tresordaten dient.[CR]* Diese PIN kann recht einfach, kurz und leicht merkbar sein, zum Beispiel 3145.[CR]* Aus dieser PIN wird anschließend mithilfe von Scrypt ein deutlich stärkerer und komplexerer Verschlüsselungsschlüssel erzeugt.[CR]* Als Nutzer musst du diesen komplexen Schlüssel nicht kennen.[CR][CR][COLOR gold][B]Sensible Daten speichern[/B][/COLOR][CR]Immer wenn sensible Daten [B]gespeichert[/B] werden:[CR][CR]* Zuerst wirst du nach deiner PIN gefragt.[CR]* Nach Eingabe der richtigen PIN wirst du nach den eigentlichen zu speichernden Daten gefragt.[CR][CR][COLOR gold][B]Sensible Daten abrufen[/B][/COLOR][CR]Immer wenn sensible Daten [B]abgerufen[/B] werden:[CR][CR]* Du wirst nur nach deiner PIN gefragt.[CR]* Diese PIN wird dann verwendet, um die eigentlichen Daten sicher abzurufen.[CR][CR][COLOR gold][B]Tresor zurücksetzen[/B][/COLOR][CR]Wenn du die PIN vergessen hast, gibt es keine Möglichkeit, die Daten wiederherzustellen. Die einzige Lösung besteht darin, den Tresor zurückzusetzen, eine neue PIN zu wählen und einen neuen Tresorschlüssel zu erzeugen. [B]Dadurch werden alle verschlüsselten Daten ungültig[/B]. Diese Daten müssen erneut eingegeben werden."
 
 msgctxt "#30055"
 msgid "Advanced"
@@ -249,52 +249,52 @@ msgstr "Fortgeschritten"
 
 msgctxt "#30056"
 msgid "Install the Up Next add-on"
-msgstr ""
+msgstr "Up-Next-Addon installieren"
 
 msgctxt "#30057"
 msgid "Enable the Up Next add-on"
-msgstr ""
+msgstr "Up-Next-Addon aktivieren"
 
 # empty strings from id 30056 to 30058
 msgctxt "#30059"
 msgid "Other Countries"
-msgstr ""
+msgstr "Weitere Länder"
 
 msgctxt "#30060"
 msgid "Enable/Disable channels by country of origin"
-msgstr ""
+msgstr "Sender nach Herkunftsland aktivieren/deaktivieren"
 
 msgctxt "#30061"
 msgid "Channel Origin"
-msgstr ""
+msgstr "Senderherkunft"
 
 msgctxt "#30062"
 msgid "HTTP"
-msgstr ""
+msgstr "HTTP"
 
 msgctxt "#30063"
 msgid "Channel to configure"
-msgstr ""
+msgstr "Zu konfigurierender Sender"
 
 msgctxt "#30064"
 msgid "Proxy Group"
-msgstr ""
+msgstr "Proxy-Gruppe"
 
 msgctxt "#30065"
 msgid "Country Settings"
-msgstr ""
+msgstr "Ländereinstellungen"
 
 msgctxt "#30066"
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgctxt "#30067"
 msgid "Show channels in categories"
-msgstr ""
+msgstr "Sender in Kategorien anzeigen"
 
 msgctxt "#30068"
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 msgctxt "#30069"
 msgid "Settings"
@@ -302,95 +302,95 @@ msgstr "Einstellungen"
 
 msgctxt "#30070"
 msgid "Let Kodi determine bitrate if possible"
-msgstr ""
+msgstr "Bitrate nach Möglichkeit von Kodi bestimmen lassen"
 
 msgctxt "#30071"
 msgid "Set the proxy and local IP to all channels related to this country"
-msgstr ""
+msgstr "Proxy und lokale IP für alle Sender dieses Landes festlegen"
 
 msgctxt "#30072"
 msgid "Proxy Type"
-msgstr ""
+msgstr "Proxy-Typ"
 
 msgctxt "#30073"
 msgid "- Geo-blocked = º, DRM protected = ^ and Premium = ª."
-msgstr ""
+msgstr "- Geoblocking = º, DRM-geschützt = ^ und Premium = ª."
 
 msgctxt "#30074"
 msgid "Disabled"
-msgstr ""
+msgstr "Deaktiviert"
 
 msgctxt "#30075"
 msgid "Empty list behaviour"
-msgstr ""
+msgstr "Verhalten bei leerer Liste"
 
 msgctxt "#30076"
 msgid "Show error"
-msgstr ""
+msgstr "Fehler anzeigen"
 
 msgctxt "#30077"
 msgid "Show empty list"
-msgstr ""
+msgstr "Leere Liste anzeigen"
 
 msgctxt "#30078"
 msgid "Show dummy item"
-msgstr ""
+msgstr "Platzhaltereintrag anzeigen"
 
 msgctxt "#30079"
 msgid "Local IP (0.0.0.0=disabled)"
-msgstr ""
+msgstr "Lokale IP (0.0.0.0 = deaktiviert)"
 
 msgctxt "#30080"
 msgid "Filter DRM protected items"
-msgstr ""
+msgstr "DRM-geschützte Einträge filtern"
 
 msgctxt "#30081"
 msgid "Filter Premium/Paid items"
-msgstr ""
+msgstr "Premium-/kostenpflichtige Einträge filtern"
 
 msgctxt "#30082"
 msgid "Apply filter to"
-msgstr ""
+msgstr "Filter anwenden auf"
 
 msgctxt "#30083"
 msgid "Folders & Streams"
-msgstr ""
+msgstr "Ordner & Streams"
 
 msgctxt "#30084"
 msgid "Streams Only"
-msgstr ""
+msgstr "Nur Streams"
 
 msgctxt "#30085"
 msgid "Geo Location"
-msgstr ""
+msgstr "Standort (Geo)"
 
 msgctxt "#30086"
 msgid "Hide Fanart"
-msgstr ""
+msgstr "Fanart ausblenden"
 
 msgctxt "#30087"
 msgid "Mix folders and streams while sorting"
-msgstr ""
+msgstr "Ordner und Streams beim Sortieren mischen"
 
 msgctxt "#30088"
 msgid "Show thumbnail as fanart if no fanart is available"
-msgstr ""
+msgstr "Vorschaubild als Fanart anzeigen, wenn kein Fanart verfügbar ist"
 
 msgctxt "#30089"
 msgid "Password Vault"
-msgstr ""
+msgstr "Passwort-Tresor"
 
 msgctxt "#30090"
 msgid "The 'Password Vault' protects stored password with encryption using a PIN."
-msgstr ""
+msgstr "Der „Passwort-Tresor“ schützt gespeicherte Passwörter durch Verschlüsselung mit einer PIN."
 
 msgctxt "#30091"
 msgid "Change Vault Pin"
-msgstr ""
+msgstr "Tresor-PIN ändern"
 
 msgctxt "#30092"
 msgid "Reset Vault"
-msgstr ""
+msgstr "Tresor zurücksetzen"
 
 msgctxt "#30093"
 msgid "Password"
@@ -402,23 +402,23 @@ msgstr "Benutzername"
 
 msgctxt "#30095"
 msgid "Show Hidden Items"
-msgstr ""
+msgstr "Ausgeblendete Einträge anzeigen"
 
 msgctxt "#30096"
 msgid "Country"
-msgstr ""
+msgstr "Land"
 
 msgctxt "#30097"
 msgid "Local IP"
-msgstr ""
+msgstr "Lokale IP"
 
 msgctxt "#30098"
 msgid "Logging & Diagnostics"
-msgstr ""
+msgstr "Protokollierung & Diagnose"
 
 msgctxt "#30099"
 msgid "Use HLS instead of Dash for non-encrypted streams"
-msgstr ""
+msgstr "HLS statt DASH für unverschlüsselte Streams verwenden"
 
 msgctxt "#30100"
 msgid "None"
@@ -430,19 +430,19 @@ msgstr "Regional"
 
 msgctxt "#30102"
 msgid "National"
-msgstr ""
+msgstr "National"
 
 msgctxt "#30103"
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 msgctxt "#30104"
 msgid "Radio"
-msgstr ""
+msgstr "Radio"
 
 msgctxt "#30105"
 msgid "Sport"
-msgstr ""
+msgstr "Sport"
 
 msgctxt "#30106"
 msgid "Kids"
@@ -450,7 +450,7 @@ msgstr "Kinder"
 
 msgctxt "#30107"
 msgid "Tech"
-msgstr ""
+msgstr "Technik"
 
 msgctxt "#30108"
 msgid "Other"
@@ -458,7 +458,7 @@ msgstr "Andere"
 
 msgctxt "#30109"
 msgid "IPTV Manager"
-msgstr ""
+msgstr "IPTV Manager"
 
 msgctxt "#30110"
 msgid "Install IPTV Manager add-on"
@@ -474,55 +474,55 @@ msgstr "IPTV-Manager-Einstellungen …"
 
 msgctxt "#30113"
 msgid "Set refresh token"
-msgstr ""
+msgstr "Refresh-Token festlegen"
 
 msgctxt "#30114"
 msgid "Retrospect Web Dialog"
-msgstr ""
+msgstr "Retrospect-Webdialog"
 
 msgctxt "#30115"
 msgid "Setting up Retrospect webserver"
-msgstr ""
+msgstr "Retrospect-Webserver wird eingerichtet"
 
 msgctxt "#30116"
 msgid "Starting webserver on port {}"
-msgstr ""
+msgstr "Webserver wird auf Port {} gestartet"
 
 msgctxt "#30117"
 msgid "Waiting for input from browser"
-msgstr ""
+msgstr "Warte auf Eingabe aus dem Browser"
 
 msgctxt "#30118"
 msgid "Input received from browser"
-msgstr ""
+msgstr "Eingabe aus dem Browser erhalten"
 
 msgctxt "#30119"
 msgid "Open a browser and navigate to http://{}:{}"
-msgstr ""
+msgstr "Öffne einen Browser und rufe http://{}:{} auf"
 
 msgctxt "#30120"
 msgid "Browser input cancelled"
-msgstr ""
+msgstr "Browsereingabe abgebrochen"
 
 msgctxt "#30121"
 msgid "Paste refresh token here."
-msgstr ""
+msgstr "Füge das Refresh-Token hier ein."
 
 msgctxt "#30122"
 msgid "Invalid Refresh Token"
-msgstr ""
+msgstr "Ungültiges Refresh-Token"
 
 msgctxt "#30123"
 msgid "Expired Refresh Token"
-msgstr ""
+msgstr "Abgelaufenes Refresh-Token"
 
 msgctxt "#30124"
 msgid "Find the <b>refresh token</b> for your account by examining the site's cookies and paste the <b>value</b> of the refresh token cookie here."
-msgstr ""
+msgstr "Suche das <b>Refresh-Token</b> für dein Konto, indem du die Cookies der Website prüfst, und füge den <b>Wert</b> des Refresh-Token-Cookies hier ein."
 
 msgctxt "#30125"
 msgid "Show future episodes under 'Recent > Today'"
-msgstr ""
+msgstr "Zukünftige Episoden unter „Aktuell > Heute“ anzeigen"
 
 msgctxt "#30126"
 msgid "Default"
@@ -530,129 +530,129 @@ msgstr "Standard"
 
 msgctxt "#30127"
 msgid "Show All"
-msgstr ""
+msgstr "Alle anzeigen"
 
 msgctxt "#30128"
 msgid "Filter Premium"
-msgstr ""
+msgstr "Premium filtern"
 
 msgctxt "#30129"
 msgid "Re-Authenticate"
-msgstr ""
+msgstr "Erneut authentifizieren"
 
 # used for list limits
 # empty strings from id 30109 to 30189
 msgctxt "#30190"
 msgid "Monday"
-msgstr ""
+msgstr "Montag"
 
 msgctxt "#30191"
 msgid "Tuesday"
-msgstr ""
+msgstr "Dienstag"
 
 msgctxt "#30192"
 msgid "Wednesday"
-msgstr ""
+msgstr "Mittwoch"
 
 msgctxt "#30193"
 msgid "Thursday"
-msgstr ""
+msgstr "Donnerstag"
 
 msgctxt "#30194"
 msgid "Friday"
-msgstr ""
+msgstr "Freitag"
 
 msgctxt "#30195"
 msgid "Saturday"
-msgstr ""
+msgstr "Samstag"
 
 msgctxt "#30196"
 msgid "Sunday"
-msgstr ""
+msgstr "Sonntag"
 
 msgctxt "#30199"
 msgid "10"
-msgstr ""
+msgstr "10"
 
 msgctxt "#30200"
 msgid "50"
-msgstr ""
+msgstr "50"
 
 msgctxt "#30201"
 msgid "75"
-msgstr ""
+msgstr "75"
 
 msgctxt "#30202"
 msgid "100"
-msgstr ""
+msgstr "100"
 
 msgctxt "#30203"
 msgid "150"
-msgstr ""
+msgstr "150"
 
 msgctxt "#30204"
 msgid "200"
-msgstr ""
+msgstr "200"
 
 msgctxt "#30205"
 msgid "1000"
-msgstr ""
+msgstr "1000"
 
 # language and countries
 # empty strings from id 30206 to 30299
 msgctxt "#30300"
 msgid "Other Countries"
-msgstr ""
+msgstr "Weitere Länder"
 
 # nl
 msgctxt "#30301"
 msgid "The Netherlands"
-msgstr ""
+msgstr "Niederlande"
 
 msgctxt "#30302"
 msgid "Sweden"
-msgstr ""
+msgstr "Schweden"
 
 msgctxt "#30303"
 msgid "Lithuania"
-msgstr ""
+msgstr "Litauen"
 
 msgctxt "#30304"
 msgid "Latvia"
-msgstr ""
+msgstr "Lettland"
 
 msgctxt "#30305"
 msgid "Norway"
-msgstr ""
+msgstr "Norwegen"
 
 msgctxt "#30306"
 msgid "Belgium"
-msgstr ""
+msgstr "Belgien"
 
 msgctxt "#30307"
 msgid "United Kingdom"
-msgstr ""
+msgstr "Vereinigtes Königreich"
 
 msgctxt "#30308"
 msgid "Estonia"
-msgstr ""
+msgstr "Estland"
 
 msgctxt "#30309"
 msgid "Germany"
-msgstr ""
+msgstr "Deutschland"
 
 msgctxt "#30310"
 msgid "Denmark"
-msgstr ""
+msgstr "Dänemark"
 
 msgctxt "#30311"
 msgid "Finland"
-msgstr ""
+msgstr "Finnland"
 
 # empty strings from id 30312 to 30345
 msgctxt "#30346"
 msgid "Now Playing"
-msgstr ""
+msgstr "Aktuelle Wiedergabe"
 
 msgctxt "#30347"
 msgid "Now"
@@ -660,11 +660,11 @@ msgstr "Jetzt"
 
 msgctxt "#30348"
 msgid "Next"
-msgstr ""
+msgstr "Als Nächstes"
 
 msgctxt "#30349"
 msgid "Later"
-msgstr ""
+msgstr "Später"
 
 # empty strings from id 30312 to 30349
 msgctxt "#30350"
@@ -677,27 +677,27 @@ msgstr "Kategorien"
 
 msgctxt "#30352"
 msgid "TV shows"
-msgstr ""
+msgstr "Serien"
 
 msgctxt "#30353"
 msgid "Currently playing"
-msgstr ""
+msgstr "Läuft gerade"
 
 msgctxt "#30354"
 msgid "Most viewed episodes"
-msgstr ""
+msgstr "Meistgesehene Episoden"
 
 msgctxt "#30355"
 msgid "Most recent episodes"
-msgstr ""
+msgstr "Neueste Episoden"
 
 msgctxt "#30356"
 msgid "Live TV"
-msgstr ""
+msgstr "Live-TV"
 
 msgctxt "#30357"
 msgid "Live Radio"
-msgstr ""
+msgstr "Live-Radio"
 
 msgctxt "#30358"
 msgid "Episodes"
@@ -705,19 +705,19 @@ msgstr "Episoden"
 
 msgctxt "#30359"
 msgid "Genres"
-msgstr ""
+msgstr "Genres"
 
 msgctxt "#30360"
 msgid "Full list"
-msgstr ""
+msgstr "Vollständige Liste"
 
 msgctxt "#30361"
 msgid "Tags"
-msgstr ""
+msgstr "Schlagwörter"
 
 msgctxt "#30362"
 msgid "Last chance"
-msgstr ""
+msgstr "Letzte Chance"
 
 msgctxt "#30363"
 msgid "Popular"
@@ -725,7 +725,7 @@ msgstr "Beliebt"
 
 msgctxt "#30364"
 msgid "Latest news"
-msgstr ""
+msgstr "Aktuelle Nachrichten"
 
 msgctxt "#30365"
 msgid "Movies"
@@ -733,19 +733,19 @@ msgstr "Filme"
 
 msgctxt "#30366"
 msgid "Available from"
-msgstr ""
+msgstr "Verfügbar ab"
 
 msgctxt "#30367"
 msgid "New on %s"
-msgstr ""
+msgstr "Neu bei %s"
 
 msgctxt "#30368"
 msgid "Extras"
-msgstr ""
+msgstr "Extras"
 
 msgctxt "#30369"
 msgid "Fragments"
-msgstr ""
+msgstr "Ausschnitte"
 
 msgctxt "#30370"
 msgid "All episodes"
@@ -761,95 +761,103 @@ msgstr "Neue Suche"
 
 msgctxt "#30373"
 msgid "Following"
-msgstr ""
+msgstr "Abonnements"
 
 msgctxt "#30374"
 msgid "Recommended TV Shows"
-msgstr ""
+msgstr "Empfohlene Serien"
 
 msgctxt "#30375"
 msgid "Recommended Videos"
-msgstr ""
+msgstr "Empfohlene Videos"
 
 msgctxt "#30376"
 msgid "Continue Watching"
-msgstr ""
+msgstr "Weiterschauen"
 
 msgctxt "#30377"
 msgid "Clear Search History"
-msgstr ""
+msgstr "Suchverlauf löschen"
 
 msgctxt "#30378"
 msgid "Remove Item"
-msgstr ""
+msgstr "Eintrag entfernen"
+
+msgctxt "#30379"
+msgid "Series"
+msgstr "Serien"
+
+msgctxt "#30380"
+msgid "Past week"
+msgstr "Letzte Woche"
 
 # empty strings from id 30365 to 30400
 msgctxt "#30401"
 msgid "Dutch"
-msgstr ""
+msgstr "Niederländisch"
 
 # se
 msgctxt "#30402"
 msgid "Swedish"
-msgstr ""
+msgstr "Schwedisch"
 
 # lt
 msgctxt "#30403"
 msgid "Lithuanian"
-msgstr ""
+msgstr "Litauisch"
 
 # lv
 msgctxt "#30404"
 msgid "Latvian"
-msgstr ""
+msgstr "Lettisch"
 
 # no
 msgctxt "#30405"
 msgid "Norwegian"
-msgstr ""
+msgstr "Norwegisch"
 
 # be
 msgctxt "#30406"
 msgid "Belgian"
-msgstr ""
+msgstr "Belgisch"
 
 # en-gb
 msgctxt "#30407"
 msgid "British"
-msgstr ""
+msgstr "Britisch"
 
 # ee
 msgctxt "#30408"
 msgid "Estonian"
-msgstr ""
+msgstr "Estnisch"
 
 # de
 msgctxt "#30409"
 msgid "German"
-msgstr ""
+msgstr "Deutsch"
 
 # dk
 msgctxt "#30410"
 msgid "Danish"
-msgstr ""
+msgstr "Dänisch"
 
 # fi
 msgctxt "#30411"
 msgid "Finnish"
-msgstr ""
+msgstr "Finnisch"
 
 # empty strings from id 30412 to 30498
 msgctxt "#30499"
 msgid "Contains all the Retrospect favourites that are available across all channels."
-msgstr ""
+msgstr "Enthält alle Retrospect-Favoriten, die über alle Sender hinweg verfügbar sind."
 
 msgctxt "#30500"
 msgid "All Favourites"
-msgstr ""
+msgstr "Alle Favoriten"
 
 msgctxt "#30501"
 msgid "Favourite"
-msgstr ""
+msgstr "Favorit"
 
 msgctxt "#30502"
 msgid "Favourites"
@@ -857,69 +865,69 @@ msgstr "Favoriten"
 
 msgctxt "#30503"
 msgid "Channel Favourites"
-msgstr ""
+msgstr "Senderfavoriten"
 
 msgctxt "#30504"
 msgid "Add to Favourites"
-msgstr ""
+msgstr "Zu Favoriten hinzufügen"
 
 msgctxt "#30505"
 msgid "Hide"
-msgstr ""
+msgstr "Ausblenden"
 
 msgctxt "#30506"
 msgid "Remove Favourite"
-msgstr ""
+msgstr "Favorit entfernen"
 
 msgctxt "#30507"
 msgid "Select Channels »"
-msgstr ""
+msgstr "Sender auswählen »"
 
 msgctxt "#30508"
 msgid "No favourites available"
-msgstr ""
+msgstr "Keine Favoriten verfügbar"
 
 msgctxt "#30509"
 msgid "Cannot start playback"
-msgstr ""
+msgstr "Wiedergabe kann nicht gestartet werden"
 
 msgctxt "#30510"
 msgid "New version available"
-msgstr ""
+msgstr "Neue Version verfügbar"
 
 msgctxt "#30511"
 msgid "Add shortcut"
-msgstr ""
+msgstr "Verknüpfung hinzufügen"
 
 msgctxt "#30512"
 msgid "Please provide a name for the shortcut."
-msgstr ""
+msgstr "Bitte gib einen Namen für die Verknüpfung an."
 
 msgctxt "#30513"
 msgid "Profiles"
-msgstr ""
+msgstr "Profile"
 
 # empty strings from id 30511 to 30515
 msgctxt "#30516"
 msgid "New Version Available."
-msgstr ""
+msgstr "Neue Version verfügbar."
 
 msgctxt "#30517"
 msgid "A new version of %s is available: %s. Please visit the website to download it."
-msgstr ""
+msgstr "Eine neue Version von %s ist verfügbar: %s. Bitte besuche die Website, um sie herunterzuladen."
 
 # empty strings from id 30518 to 30519
 msgctxt "#30520"
 msgid "Repository Warning"
-msgstr ""
+msgstr "Repository-Warnung"
 
 msgctxt "#30521"
 msgid "The Retrospect repository is not installed.|Please install it to allow future updates."
-msgstr ""
+msgstr "Das Retrospect-Repository ist nicht installiert.|Bitte installiere es, um zukünftige Updates zu ermöglichen."
 
 msgctxt "#30522"
 msgid "Channel message"
-msgstr ""
+msgstr "Sendermeldung"
 
 msgctxt "#30523"
 msgid "Error"
@@ -927,48 +935,48 @@ msgstr "Fehler"
 
 msgctxt "#30524"
 msgid "No videos were found for the selected item."
-msgstr ""
+msgstr "Für den ausgewählten Eintrag wurden keine Videos gefunden."
 
 msgctxt "#30525"
 msgid "The selected item does not have|any streams associated."
-msgstr ""
+msgstr "Dem ausgewählten Eintrag sind|keine Streams zugeordnet."
 
 # empty strings from id 30526 to 30527
 msgctxt "#30528"
 msgid "Add-on Settings"
-msgstr ""
+msgstr "Addon-Einstellungen"
 
 msgctxt "#30529"
 msgid "Refresh list"
-msgstr ""
+msgstr "Liste aktualisieren"
 
 msgctxt "#30530"
 msgid "Check for Retrospect updates"
-msgstr ""
+msgstr "Auf Retrospect-Updates prüfen"
 
 msgctxt "#30531"
 msgid "Missing 'InputStream Helper' add-on. Cannot install."
-msgstr ""
+msgstr "Das Addon 'InputStream Helper' fehlt. Installation nicht möglich."
 
 msgctxt "#30532"
 msgid "Install Widevine using 'InputStream Helper' add-on"
-msgstr ""
+msgstr "Widevine mit dem Addon 'InputStream Helper' installieren"
 
 msgctxt "#30533"
 msgid "Installing Widevine libraries using the 'InputStream Helper' add-on is done at your own risk and Retrospect is not responsible for any results. Nor is it guaranteed that Widevine will be installed correctly."
-msgstr ""
+msgstr "Die Installation der Widevine-Bibliotheken über das Addon 'InputStream Helper' erfolgt auf eigene Gefahr und Retrospect übernimmt keine Verantwortung für das Ergebnis. Es wird auch nicht garantiert, dass Widevine korrekt installiert wird."
 
 msgctxt "#30534"
 msgid "Installation of Widevine failed!"
-msgstr ""
+msgstr "Installation von Widevine fehlgeschlagen!"
 
 msgctxt "#30535"
 msgid "Installation of Widevine completed!"
-msgstr ""
+msgstr "Installation von Widevine abgeschlossen!"
 
 msgctxt "#30536"
 msgid "This stream requires Kodi Leia, an enabled InputStream Adaptive add-on and the Widevine library to be installed. The latter can be installed from within the Retrospect add-on settings."
-msgstr ""
+msgstr "Dieser Stream erfordert Kodi Leia, ein aktiviertes 'InputStream Adaptive'-Addon sowie die installierte Widevine-Bibliothek. Letztere kann über die Retrospect-Addon-Einstellungen installiert werden."
 
 msgctxt "#30537"
 msgid "Page"
@@ -976,23 +984,23 @@ msgstr "Seite"
 
 msgctxt "#30538"
 msgid "The selected live stream has not yet|begun."
-msgstr ""
+msgstr "Der ausgewählte Livestream hat noch nicht|begonnen."
 
 msgctxt "#30539"
 msgid "Live stream"
-msgstr ""
+msgstr "Livestream"
 
 msgctxt "#30540"
 msgid "Geo-blocked"
-msgstr ""
+msgstr "Geoblocking"
 
 msgctxt "#30541"
 msgid "Queue item"
-msgstr ""
+msgstr "Eintrag in Warteschlange"
 
 msgctxt "#30542"
 msgid "Starting %s."
-msgstr ""
+msgstr "%s wird gestartet."
 
 msgctxt "#30543"
 msgid "Season"
@@ -1000,19 +1008,19 @@ msgstr "Staffel"
 
 msgctxt "#30544"
 msgid "Episode"
-msgstr ""
+msgstr "Episode"
 
 msgctxt "#30545"
 msgid "Titles with '%s'"
-msgstr ""
+msgstr "Titel mit „%s“"
 
 msgctxt "#30546"
 msgid "Other Chars"
-msgstr ""
+msgstr "Andere Zeichen"
 
 msgctxt "#30547"
 msgid "More Pages"
-msgstr ""
+msgstr "Weitere Seiten"
 
 msgctxt "#30548"
 msgid "Clips"
@@ -1020,232 +1028,236 @@ msgstr "Clips"
 
 msgctxt "#30549"
 msgid "Error retrieving the list of items."
-msgstr ""
+msgstr "Fehler beim Abrufen der Eintragsliste."
 
 msgctxt "#30550"
 msgid "No episodes found for the selected item."
-msgstr ""
+msgstr "Für den ausgewählten Eintrag wurden keine Episoden gefunden."
 
 msgctxt "#30551"
 msgid "Today"
-msgstr ""
+msgstr "Heute"
 
 msgctxt "#30552"
 msgid "Yesterday"
-msgstr ""
+msgstr "Gestern"
 
 msgctxt "#30553"
 msgid "Day before yesterday"
-msgstr ""
+msgstr "Vorgestern"
 
 msgctxt "#30554"
 msgid "DRM Protection"
-msgstr ""
+msgstr "DRM-Schutz"
 
 msgctxt "#30555"
 msgid "The selected item is DRM protected and might not play on Kodi."
-msgstr ""
+msgstr "Der ausgewählte Eintrag ist DRM-geschützt und lässt sich unter Kodi möglicherweise nicht abspielen."
 
 msgctxt "#30556"
 msgid "Initialising channel(s)."
-msgstr ""
+msgstr "Sender werden initialisiert."
 
 msgctxt "#30557"
 msgid "Channels have been updated or installed. Performing first time actions. This could take some time."
-msgstr ""
+msgstr "Sender wurden aktualisiert oder installiert. Ersteinrichtung wird ausgeführt. Das kann eine Weile dauern."
 
 msgctxt "#30558"
 msgid "Fetching Textures"
-msgstr ""
+msgstr "Texturen werden abgerufen"
 
 msgctxt "#30559"
 msgid "Fetching missing textures. This could take some time depending on the internet and system speed."
-msgstr ""
+msgstr "Fehlende Texturen werden abgerufen. Das kann je nach Internet- und Systemgeschwindigkeit eine Weile dauern."
 
 msgctxt "#30560"
 msgid "Paid video"
-msgstr ""
+msgstr "Kostenpflichtiges Video"
 
 msgctxt "#30561"
 msgid "The selected item is not free and might not play on Kodi."
-msgstr ""
+msgstr "Der ausgewählte Eintrag ist nicht kostenlos und lässt sich unter Kodi möglicherweise nicht abspielen."
 
 msgctxt "#30562"
 msgid "Username and/or password not set in Add-on settings"
-msgstr ""
+msgstr "Benutzername und/oder Passwort in den Addon-Einstellungen nicht festgelegt"
 
 msgctxt "#30563"
 msgid "Hide Item"
-msgstr ""
+msgstr "Eintrag ausblenden"
 
 msgctxt "#30564"
 msgid "Show Hidden Item"
-msgstr ""
+msgstr "Ausgeblendeten Eintrag anzeigen"
 
 msgctxt "#30565"
 msgid "Hidden items"
-msgstr ""
+msgstr "Ausgeblendete Einträge"
 
 msgctxt "#30566"
 msgid "To show a hidden item, first configure Retrospect to show hidden items. Then use the context menu's \"Show hidden item\"."
-msgstr ""
+msgstr "Um einen ausgeblendeten Eintrag anzuzeigen, konfiguriere Retrospect zunächst so, dass ausgeblendete Einträge angezeigt werden. Verwende anschließend im Kontextmenü „Ausgeblendeten Eintrag anzeigen“."
 
 msgctxt "#30567"
 msgid "Add-on(s) disabled"
-msgstr ""
+msgstr "Addon(s) deaktiviert"
 
 msgctxt "#30568"
 msgid "Some of the Retrospect Channel Add-ons are not enabled which will prevent them from auto updating. The Kodi add-on browser will now open and you should enable all Retrospect related add-ons. See http://kodi.wiki/view/add-on_manager."
-msgstr ""
+msgstr "Einige Retrospect-Sender-Addons sind nicht aktiviert, wodurch sie nicht automatisch aktualisiert werden können. Die Kodi-Addon-Übersicht öffnet sich nun und du solltest alle zu Retrospect gehörenden Addons aktivieren. Siehe http://kodi.wiki/view/add-on_manager."
 
 msgctxt "#30569"
 msgid "Ignore SSL verification errors (Security Risk!)"
-msgstr ""
+msgstr "SSL-Prüffehler ignorieren (Sicherheitsrisiko!)"
 
 msgctxt "#30570"
 msgid "Hide channel initialisation messages"
-msgstr ""
+msgstr "Initialisierungsmeldungen für Sender ausblenden"
 
 msgctxt "#30571"
 msgid "Use Kodi InputStream Adaptive add-on when possible"
-msgstr ""
+msgstr "Kodi-Addon 'InputStream Adaptive' nach Möglichkeit verwenden"
 
 msgctxt "#30572"
 msgid "Retrospect Settings »"
-msgstr ""
+msgstr "Retrospect-Einstellungen »"
 
 msgctxt "#30573"
 msgid "(Un-)Hide item »"
-msgstr ""
+msgstr "Eintrag (aus-)blenden »"
 
 msgctxt "#30574"
 msgid "Hide Channel"
-msgstr ""
+msgstr "Sender ausblenden"
 
 msgctxt "#30575"
 msgid "Retrospect Favourites »"
-msgstr ""
+msgstr "Retrospect-Favoriten »"
 
 msgctxt "#30576"
 msgid "Select Countries"
-msgstr ""
+msgstr "Länder auswählen"
 
 msgctxt "#30577"
 msgid "Bitrate »"
-msgstr ""
+msgstr "Bitrate »"
 
 msgctxt "#30578"
 msgid "InputStream Adaptive add-on settings"
-msgstr ""
+msgstr "Einstellungen des Addons 'InputStream Adaptive'"
 
 msgctxt "#30579"
 msgid "InputStream Adaptive add-on »"
-msgstr ""
+msgstr "Addon 'InputStream Adaptive' »"
 
 msgctxt "#30580"
 msgid "Channel Options »"
-msgstr ""
+msgstr "Senderoptionen »"
 
 msgctxt "#30581"
 msgid "InputStream Adaptive add-on usage"
-msgstr ""
+msgstr "Nutzung des Addons 'InputStream Adaptive'"
 
 msgctxt "#30582"
 msgid "Split TV shows and single episodes in separate folders"
-msgstr ""
+msgstr "Serien und Einzelepisoden in getrennten Ordnern aufteilen"
 
 msgctxt "#30583"
 msgid "Single episodes"
-msgstr ""
+msgstr "Einzelepisoden"
 
 msgctxt "#30584"
 msgid "Fetching a long list of items using multiple API calls."
-msgstr ""
+msgstr "Eine lange Eintragsliste wird über mehrere API-Aufrufe abgerufen."
 
 msgctxt "#30585"
 msgid "Page {} of {}"
-msgstr ""
+msgstr "Seite {} von {}"
 
 msgctxt "#30586"
 msgid "Number of pages to load for the main listing"
-msgstr ""
+msgstr "Anzahl der Seiten, die für die Hauptliste geladen werden sollen"
 
 msgctxt "#30587"
 msgid "Show streams with accessibility features"
-msgstr ""
+msgstr "Streams mit Barrierefreiheitsfunktionen anzeigen"
 
 msgctxt "#30588"
 msgid "This stream cannot be played due to geographical restrictions."
-msgstr ""
+msgstr "Dieser Stream kann aufgrund geografischer Einschränkungen nicht abgespielt werden."
+
+msgctxt "#30589"
+msgid "Live streams"
+msgstr "Livestreams"
 
 # empty strings from id 30584 to 30589
 msgctxt "#30590"
 msgid "Set a new Retrospect PIN"
-msgstr ""
+msgstr "Neue Retrospect-PIN festlegen"
 
 msgctxt "#30591"
 msgid "No Retrospect PIN specified"
-msgstr ""
+msgstr "Keine Retrospect-PIN angegeben"
 
 msgctxt "#30592"
 msgid "Repeat the new Retrospect PIN"
-msgstr ""
+msgstr "Neue Retrospect-PIN wiederholen"
 
 msgctxt "#30593"
 msgid "PINs don't match"
-msgstr ""
+msgstr "PINs stimmen nicht überein"
 
 msgctxt "#30594"
 msgid "Specify value for setting: '%s'"
-msgstr ""
+msgstr "Wert für Einstellung angeben: „%s“"
 
 msgctxt "#30595"
 msgid "Input Retrospect PIN"
-msgstr ""
+msgstr "Retrospect-PIN eingeben"
 
 msgctxt "#30596"
 msgid "Incorrect Retrospect PIN specified"
-msgstr ""
+msgstr "Falsche Retrospect-PIN angegeben"
 
 msgctxt "#30597"
 msgid "Resetting the vault will invalidate all existing encrypted values. Are you sure?"
-msgstr ""
+msgstr "Das Zurücksetzen des Tresors macht alle vorhandenen verschlüsselten Werte ungültig. Bist du sicher?"
 
 msgctxt "#30598"
 msgid "Send retrospect.log »"
-msgstr ""
+msgstr "retrospect.log senden »"
 
 msgctxt "#30599"
 msgid "Logfile posted to: %s[CR][CR]Note the URL (especially the last characters) and use them to refer to these log files in posts."
-msgstr ""
+msgstr "Protokolldatei hochgeladen nach: %s[CR][CR]Notiere dir die URL (besonders die letzten Zeichen) und verwende sie in Beiträgen als Bezug auf diese Protokolldateien."
 
 msgctxt "#30600"
 msgid "Logfile successfully posted"
-msgstr ""
+msgstr "Protokolldatei erfolgreich hochgeladen"
 
 msgctxt "#30601"
 msgid "Error posting logfile: %s"
-msgstr ""
+msgstr "Fehler beim Hochladen der Protokolldatei: %s"
 
 msgctxt "#30602"
 msgid "Error posting logfile"
-msgstr ""
+msgstr "Fehler beim Hochladen der Protokolldatei"
 
 msgctxt "#30603"
 msgid "Retrospect changed add-on ID. To prevent data loss, your user data will now be migrated. After this has been done, please restart Kodi to complete migration. After the restart update any shortcut you had to Retrospect. The Retrospect marked as \"broken\" in \"My add-ons\" can be uninstalled."
-msgstr ""
+msgstr "Retrospect hat seine Addon-ID geändert. Um Datenverlust zu vermeiden, werden deine Nutzerdaten jetzt migriert. Starte Kodi danach neu, um die Migration abzuschließen. Aktualisiere nach dem Neustart alle Verknüpfungen zu Retrospect. Das unter „Meine Addons“ als „Veraltet“ markierte Retrospect kann deinstalliert werden."
 
 msgctxt "#30604"
 msgid "Clean-up cache and cookies »"
-msgstr ""
+msgstr "Cache und Cookies bereinigen »"
 
 msgctxt "#30605"
 msgid "Are you sure you want to clean all of Retrospect's cache and cookies? This action cannot be undone."
-msgstr ""
+msgstr "Möchtest du wirklich den gesamten Cache und alle Cookies von Retrospect bereinigen? Diese Aktion kann nicht rückgängig gemacht werden."
 
 msgctxt "#30606"
 msgid "Minimum level for showing notifications"
-msgstr ""
+msgstr "Mindeststufe für die Anzeige von Benachrichtigungen"
 
 msgctxt "#30607"
 msgid "Info"
@@ -1253,7 +1265,7 @@ msgstr "Information"
 
 msgctxt "#30608"
 msgid "Warning"
-msgstr ""
+msgstr "Warnung"
 
 msgctxt "#30609"
 msgid "Error"

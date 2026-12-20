@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Retrospect Add-on\n"
 "Report-Msgid-Bugs-To: translations@kodi.tv\n"
 "POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"PO-Revision-Date: 2026-03-30 10:52+0000\n"
+"PO-Revision-Date: 2026-12-20 11:42+0000\n"
 "Last-Translator: Alfonso Cachero <alfonso.cachero@gmail.com>\n"
 "Language-Team: Spanish (Spain) <https://kodi.weblate.cloud/projects/kodi-add-ons-video/plugin-video-retrospect/es_es/>\n"
 "Language: es_es\n"
@@ -12,23 +12,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 msgctxt "Addon Summary"
 msgid "Retrospect allows you to watch re-runs/catch-ups of TV shows made available via their official broadcasters."
-msgstr "Retrospect le permite ver reposiciones de programas de televisión disponibles a través de sus emisoras oficiales."
+msgstr "Retrospect permite ver reposiciones de programas de televisión disponibles a través de sus emisoras oficiales."
 
 msgctxt "Addon Description"
 msgid "Retrospect uses the official websites and freely available streams of different broadcasting companies (mainly Dutch, Belgian, British, Norwegian and Swedish) to make their re-run/catch-up episodes available on the Kodi platform. [CR][CR]Some channels that are included are: NPO Start, Kijk.nl (SBS6, NET5, Veronica, SBS9), RTL XL, NOS, Nickelodeon, AT5, Omroep Flevoland, L1, RTV Drenthe, RTV Oost, RTV Noord, RTV Noord-Holland, RTV Rijnmond, Omroep West, Omroep Gelderland, Omroep Brabant, Omrop Fryslân, WOS, DTV, Omroep Venlo Omroep Horst aan de Maas, Studio 040, RTV Utrecht, Omroep Zeeland, Eén, Vier, VRT.nu, VTM, Stieve, Ketnet, DPlay, SVT, ViaFree, Viasat, UR Play, MTV, NRK, BBC, Dumpert, Fox Sports, Pathé Nederland, Hardware.info and Ons.[CR][CR]More information can be found at https://github.com/retrospect-addon/plugin.video.retrospect or the Retrospect wiki at https://github.com/retrospect-addon/plugin.video.retrospect/wiki/."
-msgstr "Retrospect utiliza los sitios web oficiales y las transmisiones de libre acceso de diferentes empresas de radiodifusión (principalmente holandesas, belgas, británicas, noruegas y suecas) para poner a disposición de la plataforma Kodi sus episodios reemitidos/actualizados. [CR][CR]Algunos canales que se incluyen son: NPO Start, Kijk.nl (SBS6, NET5, Veronica, SBS9), RTL XL, NOS, Nickelodeon, AT5, Omroep Flevoland, L1, RTV Drenthe, RTV Oost, RTV Noord, RTV Noord-Holland, RTV Rijnmond, Omroep West, Omroep Gelderland, Omroep Brabant, Omrop Fryslân, WOS, DTV, Omroep Venlo Omroep Horst aan de Maas, Studio 040, RTV Utrecht, Omroep Zeeland, Eén, Vier, VRT. Now, VTM, Stieve, Ketnet, DPlay, SVT, ViaFree, Viasat, UR Play, MTV, NRK, BBC, Dumpert, Fox Sports, Pathé Nederland, Hardware.info y Ons. [CR][CR]Encontrará más información en https://github.com/retrospect-addon/plugin.video.retrospect o en la wiki de Retrospect en https://github.com/retrospect-addon/plugin.video.retrospect/wiki/."
+msgstr "Retrospect utiliza los sitios web oficiales y las transmisiones de libre acceso de diferentes empresas de radiodifusión (principalmente holandesas, belgas, británicas, noruegas y suecas) para poner a disposición de la plataforma Kodi sus episodios reemitidos/actualizados. [CR][CR]Algunos canales que se incluyen son: NPO Start, Kijk.nl (SBS6, NET5, Veronica, SBS9), RTL XL, NOS, Nickelodeon, AT5, Omroep Flevoland, L1, RTV Drenthe, RTV Oost, RTV Noord, RTV Noord-Holland, RTV Rijnmond, Omroep West, Omroep Gelderland, Omroep Brabant, Omrop Fryslân, WOS, DTV, Omroep Venlo Omroep Horst aan de Maas, Studio 040, RTV Utrecht, Omroep Zeeland, Eén, Vier, VRT. Now, VTM, Stieve, Ketnet, DPlay, SVT, ViaFree, Viasat, UR Play, MTV, NRK, BBC, Dumpert, Fox Sports, Pathé Nederland, Hardware.info y Ons. [CR][CR]Encontrará más información en https://github.com/retrospect-Addon/plugin.video.retrospect o en la wiki de Retrospect en https://github.com/retrospect-Addon/plugin.video.retrospect/wiki/."
 
 msgctxt "Addon Disclaimer"
 msgid "Retrospect is provided as is. We do not take any responsibility for possible (but highly unlikely) damage caused to your system. Nor do we take responsibility for the content that can be watched using this add-on or any consequences of using this add-on to watch content via the content providers' platforms."
-msgstr "Retrospect se suministra tal cual. No asumimos ninguna responsabilidad por los posibles (aunque muy improbables) daños causados a su sistema. Tampoco nos hacemos responsables de los contenidos que se puedan ver con este add-on ni de las consecuencias de utilizar este add-on para ver contenidos a través de las plataformas de los proveedores de contenidos."
+msgstr "Retrospect se suministra tal cual. No asumimos ninguna responsabilidad por los posibles (aunque muy improbables) daños causados al sistema. Tampoco nos hacemos responsables de los contenidos que se puedan ver con este Addon ni de las consecuencias de utilizar este Addon para ver contenidos a través de las plataformas de los proveedores de contenidos."
 
 msgctxt "#30000"
 msgid "Stream Quality"
-msgstr "Calidad de la transmisión"
+msgstr "Calidad de la Transmisión"
 
 msgctxt "#30001"
 msgid "Low"
@@ -56,7 +56,7 @@ msgstr "Alfa/Beta"
 
 msgctxt "#30007"
 msgid "via other add-on"
-msgstr "mediante otro add-on"
+msgstr "mediante otro Addon"
 
 msgctxt "#30008"
 msgid "Retrospect"
@@ -76,7 +76,7 @@ msgstr "Es necesario reiniciar Retrospect para que surta efecto."
 
 msgctxt "#30012"
 msgid "Login Failed"
-msgstr "Error de inicio de sesión"
+msgstr "Error de Inicio de Sesión"
 
 msgctxt "#30013"
 msgid "Could not log on to the selected channel."
@@ -84,7 +84,7 @@ msgstr "No se ha podido iniciar sesión en el canal seleccionado."
 
 msgctxt "#30015"
 msgid "via missing add-on"
-msgstr "mediante el add-on que falta"
+msgstr "mediante el Addon que falta"
 
 msgctxt "#30016"
 msgid "Sort by"
@@ -152,7 +152,7 @@ msgstr "Caché de peticiones HTTP(S)"
 
 msgctxt "#30032"
 msgid "Channel Settings"
-msgstr "Ajustes de canal"
+msgstr "Ajustes de Canal"
 
 msgctxt "#30033"
 msgid "Expires at"
@@ -176,7 +176,7 @@ msgstr "Usar 'Up Next' para reproducir el siguiente episodio"
 
 msgctxt "#30038"
 msgid "'Up Next' add-on settings"
-msgstr "Ajustes del add-on 'Up Next'"
+msgstr "Ajustes del Addon 'Up Next'"
 
 msgctxt "#30039"
 msgid "Up Next integration"
@@ -204,7 +204,7 @@ msgstr "Actualización de Kodi requerida"
 
 msgctxt "#30045"
 msgid "This feature of Retrospect requires a more recent version of Kodi. Please install the most recent version of your current Kodi build. Depending on your installation this can either be a 'stable' or 'nightly' build."
-msgstr "Esta función de Retrospect requiere una versión más reciente de Kodi. Por favor, instala la versión más reciente de tu compilación actual de Kodi. Dependiendo de tu instalación puede ser una compilación 'estable' o 'nocturna'."
+msgstr "Esta función de Retrospect requiere una versión más reciente de Kodi. Instalar la versión más reciente de la compilación actual de Kodi. Dependiendo de la instalación, puede ser una compilación 'estable' o 'nocturna'."
 
 msgctxt "#30046"
 msgid "DRM/Geo-blocked/Premium filters"
@@ -212,7 +212,7 @@ msgstr "Filtros DRM/Geobloqueo/Premium"
 
 msgctxt "#30047"
 msgid "Cannot playback this YouTube Video because the Kodi YouTube add-on is missing."
-msgstr "No se puede reproducir este vídeo de YouTube porque falta el add-on de YouTube de Kodi."
+msgstr "No se puede reproducir este vídeo de YouTube porque falta el Addon de YouTube de Kodi."
 
 # empty string with id 30047
 msgctxt "#30048"
@@ -221,7 +221,7 @@ msgstr "Nivel de registro"
 
 msgctxt "#30049"
 msgid "Premium/Paid"
-msgstr "Premium/De pago"
+msgstr "Premium/De Pago"
 
 msgctxt "#30050"
 msgid "DRM Protected"
@@ -241,7 +241,7 @@ msgstr "Apariencia"
 
 msgctxt "#30054"
 msgid "[COLOR gold][B]The Retrospect Password Vault[/B][/COLOR][CR]'The Vault' enables storing sensitive data in a more secure way. How does this work:[CR][CR]* The users selects a simple Vault PIN that is used as the main code for accessing the Vault data.[CR]* This PIN can be rather simple and short and easy to remember: for example 3145.[CR]* That PIN is then used to generate a much stronger and complexer encryption key using Scrypt.[CR]* As a user you will not need to know this complex key.[CR][CR][COLOR gold][B]Storing sensitive data[/B][/COLOR][CR]Whenever sensitive data is being [B]stored[/B]:[CR][CR]* The user will be asked for their PIN first.[CR]* After a correct PIN the actual data to store will be asked.[CR][CR][COLOR gold][B]Retrieving sensitive data[/B][/COLOR][CR]Whenever sensitive data is being [B]retrieved[/B]:[CR][CR]* The user will only be asked for their PIN.[CR]* That PIN is then used to securely fetch the actual data.[CR][CR][COLOR gold][B]Resetting the Vault[/B][/COLOR][CR]If a user has forgotten the PIN, there is no way of recovering the data. The only solution is to reset the Vault and pick a new PIN and generate a new Vault Key. [B]This will invalidate all encrypted data[/B]. This data must be entered again."
-msgstr "[COLOR gold][B]Bóveda de Contraseñas de Retrospect[/B][/COLOR][CR]'La Bóveda' permite almacenar datos confidenciales de forma más segura. Cómo funciona:[CR][CR]* Los usuarios seleccionan un sencillo PIN de Bóveda que se utiliza como código principal para acceder a los datos de la Bóveda.[CR]* Este PIN puede ser bastante simple, corto y fácil de recordar: por ejemplo 3145.[CR]* Ese PIN se utiliza entonces para generar una clave de cifrado mucho más fuerte y compleja utilizando Scrypt.[CR]* Como usuario, no necesitará conocer esta clave compleja.[CR][CR][COLOR gold][B]Almacenamiento de datos confidenciales[/B][/COLOR][CR]Siempre que se [B]almacenen[/B] datos confidenciales:[CR][CR]* Primero se le pedirá al usuario su PIN.[CR]* Tras introducir correctamente el PIN, se le pedirán los datos a almacenar.[CR][CR][COLOR gold][B]Recuperación de datos confidenciales[/B][/COLOR][CR]Siempre que se [B]recuperen[/B] datos confidenciales:[CR][CR]* Sólo se le pedirá al usuario su PIN.[CR]* El PIN se utiliza para obtener los datos reales de forma segura.[CR][CR][COLOR gold][B]Restablecer la Bóveda[/B][/COLOR][CR]Si un usuario ha olvidado el PIN, no hay forma de recuperar los datos. La única solución es restablecer la Bóveda, elegir un nuevo PIN y generar una nueva Clave de Bóveda. [B]Esto invalidará todos los datos encriptados[/B]. Estos datos deberán ser introducidos de nuevo."
+msgstr "[COLOR gold][B]Bóveda de Contraseñas de Retrospect[/B][/COLOR][CR]'La Bóveda' permite almacenar datos confidenciales de forma más segura. Cómo funciona:[CR][CR]* Los usuarios seleccionan un sencillo PIN de Bóveda que se utiliza como código principal para acceder a los datos de la Bóveda.[CR]* Este PIN puede ser bastante simple, corto y fácil de recordar: por ejemplo 3145.[CR]* Ese PIN se utiliza entonces para generar una clave de cifrado mucho más fuerte y compleja utilizando Scrypt.[CR]* El usuario no necesita conocer esta clave compleja.[CR][CR][COLOR gold][B]Almacenamiento de datos confidenciales[/B][/COLOR][CR]Siempre que se [B]almacenen[/B] datos confidenciales:[CR][CR]* Primero se le pedirá al usuario su PIN.[CR]* Tras introducir correctamente el PIN, se le pedirán los datos a almacenar.[CR][CR][COLOR gold][B]Recuperación de datos confidenciales[/B][/COLOR][CR]Siempre que se [B]recuperen[/B] datos confidenciales:[CR][CR]* Solo se le pedirá al usuario su PIN.[CR]* El PIN se utiliza para obtener los datos reales de forma segura.[CR][CR][COLOR gold][B]Restablecer la Bóveda[/B][/COLOR][CR]Si un usuario ha olvidado el PIN, no hay forma de recuperar los datos. La única solución es restablecer la Bóveda, elegir un nuevo PIN y generar una nueva Clave de Bóveda. [B]Esto invalidará todos los datos encriptados[/B]. Estos datos deberán ser introducidos de nuevo."
 
 msgctxt "#30055"
 msgid "Advanced"
@@ -249,16 +249,16 @@ msgstr "Avanzado"
 
 msgctxt "#30056"
 msgid "Install the Up Next add-on"
-msgstr "Instalar el add-on Up Next"
+msgstr "Instalar el Addon Up Next"
 
 msgctxt "#30057"
 msgid "Enable the Up Next add-on"
-msgstr "Activar el add-on Up Next"
+msgstr "Activar el Addon Up Next"
 
 # empty strings from id 30056 to 30058
 msgctxt "#30059"
 msgid "Other Countries"
-msgstr "Otros países"
+msgstr "Otros Países"
 
 msgctxt "#30060"
 msgid "Enable/Disable channels by country of origin"
@@ -266,7 +266,7 @@ msgstr "Activar/Desactivar canales por país de origen"
 
 msgctxt "#30061"
 msgid "Channel Origin"
-msgstr "Origen del canal"
+msgstr "Origen del Canal"
 
 msgctxt "#30062"
 msgid "HTTP"
@@ -282,7 +282,7 @@ msgstr "Grupo Proxy"
 
 msgctxt "#30065"
 msgid "Country Settings"
-msgstr "Ajustes de país"
+msgstr "Ajustes de País"
 
 msgctxt "#30066"
 msgid "DNS"
@@ -310,7 +310,7 @@ msgstr "Ajustar el proxy y la IP local para todos los canales relacionados con e
 
 msgctxt "#30072"
 msgid "Proxy Type"
-msgstr "Tipo de proxy"
+msgstr "Tipo de Proxy"
 
 msgctxt "#30073"
 msgid "- Geo-blocked = º, DRM protected = ^ and Premium = ª."
@@ -338,7 +338,7 @@ msgstr "Mostrar elemento ficticio"
 
 msgctxt "#30079"
 msgid "Local IP (0.0.0.0=disabled)"
-msgstr "IP local (0.0.0.0=desactivada)"
+msgstr "IP Local (0.0.0.0=desactivada)"
 
 msgctxt "#30080"
 msgid "Filter DRM protected items"
@@ -354,11 +354,11 @@ msgstr "Aplicar filtro a"
 
 msgctxt "#30083"
 msgid "Folders & Streams"
-msgstr "Carpetas y transmisiones"
+msgstr "Carpetas y Transmisiones"
 
 msgctxt "#30084"
 msgid "Streams Only"
-msgstr "Sólo transmisiones"
+msgstr "Solo Transmisiones"
 
 msgctxt "#30085"
 msgid "Geo Location"
@@ -378,7 +378,7 @@ msgstr "Mostrar miniatura como fanart si no hay fanart disponible"
 
 msgctxt "#30089"
 msgid "Password Vault"
-msgstr "Bóveda de contraseñas"
+msgstr "Bóveda de Contraseñas"
 
 msgctxt "#30090"
 msgid "The 'Password Vault' protects stored password with encryption using a PIN."
@@ -402,7 +402,7 @@ msgstr "Nombre de usuario"
 
 msgctxt "#30095"
 msgid "Show Hidden Items"
-msgstr "Mostrar elementos ocultos"
+msgstr "Mostrar Elementos Ocultos"
 
 msgctxt "#30096"
 msgid "Country"
@@ -410,11 +410,11 @@ msgstr "País"
 
 msgctxt "#30097"
 msgid "Local IP"
-msgstr "IP local"
+msgstr "IP Local"
 
 msgctxt "#30098"
 msgid "Logging & Diagnostics"
-msgstr "Registro y diagnóstico"
+msgstr "Registro y Diagnóstico"
 
 msgctxt "#30099"
 msgid "Use HLS instead of Dash for non-encrypted streams"
@@ -462,7 +462,7 @@ msgstr "IPTV Manager"
 
 msgctxt "#30110"
 msgid "Install IPTV Manager add-on"
-msgstr "Instalar add-on IPTV Manager"
+msgstr "Instalar Addon IPTV Manager"
 
 msgctxt "#30111"
 msgid "Enable IPTV Manager integration"
@@ -478,7 +478,7 @@ msgstr "Establecer token de actualización"
 
 msgctxt "#30114"
 msgid "Retrospect Web Dialog"
-msgstr "Diálogo web de Retrospect"
+msgstr "Diálogo Web de Retrospect"
 
 msgctxt "#30115"
 msgid "Setting up Retrospect webserver"
@@ -498,7 +498,7 @@ msgstr "Información recibida del navegador"
 
 msgctxt "#30119"
 msgid "Open a browser and navigate to http://{}:{}"
-msgstr "Abra un navegador y vaya a http://{}:{}"
+msgstr "Abrir un navegador e ir a http://{}:{}"
 
 msgctxt "#30120"
 msgid "Browser input cancelled"
@@ -510,15 +510,15 @@ msgstr "Pegue aquí el token de actualización."
 
 msgctxt "#30122"
 msgid "Invalid Refresh Token"
-msgstr "Token de actualización no válido"
+msgstr "Token de Actualización No Válido"
 
 msgctxt "#30123"
 msgid "Expired Refresh Token"
-msgstr "Token de actualización caducado"
+msgstr "Token de Actualización Caducado"
 
 msgctxt "#30124"
 msgid "Find the <b>refresh token</b> for your account by examining the site's cookies and paste the <b>value</b> of the refresh token cookie here."
-msgstr "Encuentre el <b>token de actualización</b> para su cuenta examinando las cookies del sitio y pegue el <b>valor</b> de la cookie del token de actualización aquí."
+msgstr "Buscar el <b>token de actualización</b> de la cuenta examinando las cookies del sitio y pegar aquí el <b>valor</b> de la cookie del token de actualización."
 
 msgctxt "#30125"
 msgid "Show future episodes under 'Recent > Today'"
@@ -602,7 +602,7 @@ msgstr "1000"
 # empty strings from id 30206 to 30299
 msgctxt "#30300"
 msgid "Other Countries"
-msgstr "Otros países"
+msgstr "Otros Países"
 
 # nl
 msgctxt "#30301"
@@ -693,11 +693,11 @@ msgstr "Episodios más recientes"
 
 msgctxt "#30356"
 msgid "Live TV"
-msgstr "TV en directo"
+msgstr "TV en Directo"
 
 msgctxt "#30357"
 msgid "Live Radio"
-msgstr "Radio en directo"
+msgstr "Radio en Directo"
 
 msgctxt "#30358"
 msgid "Episodes"
@@ -757,7 +757,7 @@ msgstr "Tendencias"
 
 msgctxt "#30372"
 msgid "New Search"
-msgstr "Nueva búsqueda"
+msgstr "Nueva Búsqueda"
 
 msgctxt "#30373"
 msgid "Following"
@@ -782,6 +782,14 @@ msgstr "Borrar Historial de Búsqueda"
 msgctxt "#30378"
 msgid "Remove Item"
 msgstr "Quitar Elemento"
+
+msgctxt "#30379"
+msgid "Series"
+msgstr "Series"
+
+msgctxt "#30380"
+msgid "Past week"
+msgstr "Semana pasada"
 
 # empty strings from id 30365 to 30400
 msgctxt "#30401"
@@ -845,7 +853,7 @@ msgstr "Contiene todos los favoritos de Retrospect disponibles en todos los cana
 
 msgctxt "#30500"
 msgid "All Favourites"
-msgstr "Todos los favoritos"
+msgstr "Todos los Favoritos"
 
 msgctxt "#30501"
 msgid "Favourite"
@@ -857,11 +865,11 @@ msgstr "Favoritos"
 
 msgctxt "#30503"
 msgid "Channel Favourites"
-msgstr "Canales favoritos"
+msgstr "Canales Favoritos"
 
 msgctxt "#30504"
 msgid "Add to Favourites"
-msgstr "Añadir a favoritos"
+msgstr "Añadir a Favoritos"
 
 msgctxt "#30505"
 msgid "Hide"
@@ -869,11 +877,11 @@ msgstr "Ocultar"
 
 msgctxt "#30506"
 msgid "Remove Favourite"
-msgstr "Borrar favorito"
+msgstr "Borrar Favorito"
 
 msgctxt "#30507"
 msgid "Select Channels »"
-msgstr "Seleccionar canales »"
+msgstr "Seleccionar Canales »"
 
 msgctxt "#30508"
 msgid "No favourites available"
@@ -911,7 +919,7 @@ msgstr "Una nueva versión de %s está disponible: %s. Por favor, visite el siti
 # empty strings from id 30518 to 30519
 msgctxt "#30520"
 msgid "Repository Warning"
-msgstr "Advertencia de repositorio"
+msgstr "Advertencia de Repositorio"
 
 msgctxt "#30521"
 msgid "The Retrospect repository is not installed.|Please install it to allow future updates."
@@ -936,7 +944,7 @@ msgstr "El elemento seleccionado no tiene|ninguna transmisión asociada."
 # empty strings from id 30526 to 30527
 msgctxt "#30528"
 msgid "Add-on Settings"
-msgstr "Ajustes del add-on"
+msgstr "Ajustes del Addon"
 
 msgctxt "#30529"
 msgid "Refresh list"
@@ -948,15 +956,15 @@ msgstr "Comprobar actualizaciones de Retrospect"
 
 msgctxt "#30531"
 msgid "Missing 'InputStream Helper' add-on. Cannot install."
-msgstr "Falta el add-on 'InputStream Helper'. No se puede instalar."
+msgstr "Falta el Addon 'InputStream Helper'. No se puede instalar."
 
 msgctxt "#30532"
 msgid "Install Widevine using 'InputStream Helper' add-on"
-msgstr "Instalar Widevine con el add-on 'InputStream Helper'"
+msgstr "Instalar Widevine con el Addon 'InputStream Helper'"
 
 msgctxt "#30533"
 msgid "Installing Widevine libraries using the 'InputStream Helper' add-on is done at your own risk and Retrospect is not responsible for any results. Nor is it guaranteed that Widevine will be installed correctly."
-msgstr "La instalación de las bibliotecas Widevine mediante el add-on 'InputStream Helper' se realiza bajo su propio riesgo y Retrospect no se hace responsable de los resultados. Tampoco se garantiza que Widevine se instale correctamente."
+msgstr "La instalación de las bibliotecas Widevine mediante el Addon 'InputStream Helper' se realiza bajo la propia responsabilidad del usuario y Retrospect no se hace responsable de los resultados. Tampoco se garantiza que Widevine se instale correctamente."
 
 msgctxt "#30534"
 msgid "Installation of Widevine failed!"
@@ -968,7 +976,7 @@ msgstr "¡Instalación de Widevine completada!"
 
 msgctxt "#30536"
 msgid "This stream requires Kodi Leia, an enabled InputStream Adaptive add-on and the Widevine library to be installed. The latter can be installed from within the Retrospect add-on settings."
-msgstr "Esta transmisión requiere la instalación de Kodi Leia, el add-on InputStream Adaptive activado y la biblioteca Widevine. Esta última puede instalarse desde los ajustes del add-on Retrospect."
+msgstr "Esta transmisión requiere la instalación de Kodi Leia, el Addon InputStream Adaptive activado y la biblioteca Widevine. Esta última puede instalarse desde los ajustes del Addon Retrospect."
 
 msgctxt "#30537"
 msgid "Page"
@@ -1004,15 +1012,15 @@ msgstr "Episodio"
 
 msgctxt "#30545"
 msgid "Titles with '%s'"
-msgstr "Títulos con \"%s"
+msgstr "Títulos con '%s'"
 
 msgctxt "#30546"
 msgid "Other Chars"
-msgstr "Otros caracteres"
+msgstr "Otros Caracteres"
 
 msgctxt "#30547"
 msgid "More Pages"
-msgstr "Más páginas"
+msgstr "Más Páginas"
 
 msgctxt "#30548"
 msgid "Clips"
@@ -1056,7 +1064,7 @@ msgstr "Se han actualizado o instalado canales. Realizando acciones de inicializ
 
 msgctxt "#30558"
 msgid "Fetching Textures"
-msgstr "Obtención de texturas"
+msgstr "Obtención de Texturas"
 
 msgctxt "#30559"
 msgid "Fetching missing textures. This could take some time depending on the internet and system speed."
@@ -1072,15 +1080,15 @@ msgstr "El elemento seleccionado no es gratuito y no se puede reproducir en Kodi
 
 msgctxt "#30562"
 msgid "Username and/or password not set in Add-on settings"
-msgstr "Nombre de usuario y/o contraseña no configurados en los ajustes del complemento"
+msgstr "Nombre de usuario y/o contraseña no configurados en los ajustes del Addon"
 
 msgctxt "#30563"
 msgid "Hide Item"
-msgstr "Ocultar elemento"
+msgstr "Ocultar Elemento"
 
 msgctxt "#30564"
 msgid "Show Hidden Item"
-msgstr "Mostrar elemento oculto"
+msgstr "Mostrar Elemento Oculto"
 
 msgctxt "#30565"
 msgid "Hidden items"
@@ -1088,15 +1096,15 @@ msgstr "Elementos ocultos"
 
 msgctxt "#30566"
 msgid "To show a hidden item, first configure Retrospect to show hidden items. Then use the context menu's \"Show hidden item\"."
-msgstr "Para mostrar un elemento oculto, primero configure Retrospect para mostrar elementos ocultos. A continuación, usar la opción \"Mostrar elemento oculto\" del menú contextual."
+msgstr "Para mostrar un elemento oculto, primero configurar Retrospect para mostrar elementos ocultos. A continuación, usar la opción \"Mostrar elemento oculto\" del menú contextual."
 
 msgctxt "#30567"
 msgid "Add-on(s) disabled"
-msgstr "Add-on(s) desactivado(s)"
+msgstr "Addon(s) desactivado(s)"
 
 msgctxt "#30568"
 msgid "Some of the Retrospect Channel Add-ons are not enabled which will prevent them from auto updating. The Kodi add-on browser will now open and you should enable all Retrospect related add-ons. See http://kodi.wiki/view/add-on_manager."
-msgstr "Algunos de los add-ons de Retrospect Channel no están activados, lo que impedirá que se actualicen automáticamente. Ahora se abrirá el navegador de add-ons de Kodi y deberás activar todos los add-ons relacionados con Retrospect. Consulta http://kodi.wiki/view/add-on_manager."
+msgstr "Algunos de los Addons de Retrospect Channel no están activados, lo que impedirá que se actualicen automáticamente. Ahora se abrirá el navegador de Addons de Kodi, donde se deben activar todos los Addons relacionados con Retrospect. Ver http://kodi.wiki/view/add-on_manager."
 
 msgctxt "#30569"
 msgid "Ignore SSL verification errors (Security Risk!)"
@@ -1108,7 +1116,7 @@ msgstr "Ocultar mensajes de inicialización del canal"
 
 msgctxt "#30571"
 msgid "Use Kodi InputStream Adaptive add-on when possible"
-msgstr "Usar add-on InputStream Adaptive de Kodi cuando sea posible"
+msgstr "Usar Addon InputStream Adaptive de Kodi cuando sea posible"
 
 msgctxt "#30572"
 msgid "Retrospect Settings »"
@@ -1120,7 +1128,7 @@ msgstr "(Des-)Ocultar elemento »"
 
 msgctxt "#30574"
 msgid "Hide Channel"
-msgstr "Ocultar canal"
+msgstr "Ocultar Canal"
 
 msgctxt "#30575"
 msgid "Retrospect Favourites »"
@@ -1128,7 +1136,7 @@ msgstr "Favoritos de Retrospect »"
 
 msgctxt "#30576"
 msgid "Select Countries"
-msgstr "Seleccionar países"
+msgstr "Seleccionar Países"
 
 msgctxt "#30577"
 msgid "Bitrate »"
@@ -1136,19 +1144,19 @@ msgstr "Tasa de bits »"
 
 msgctxt "#30578"
 msgid "InputStream Adaptive add-on settings"
-msgstr "Ajustes del add-on InputStream Adaptive"
+msgstr "Ajustes del Addon InputStream Adaptive"
 
 msgctxt "#30579"
 msgid "InputStream Adaptive add-on »"
-msgstr "Add-on InputStream Adaptive »"
+msgstr "Addon InputStream Adaptive »"
 
 msgctxt "#30580"
 msgid "Channel Options »"
-msgstr "Opciones de canal »"
+msgstr "Opciones de Canal »"
 
 msgctxt "#30581"
 msgid "InputStream Adaptive add-on usage"
-msgstr "Uso del add-on InputStream Adaptive"
+msgstr "Uso del Addon InputStream Adaptive"
 
 msgctxt "#30582"
 msgid "Split TV shows and single episodes in separate folders"
@@ -1177,6 +1185,10 @@ msgstr "Mostrar transmisiones con funciones de accesibilidad"
 msgctxt "#30588"
 msgid "This stream cannot be played due to geographical restrictions."
 msgstr "Este flujo no se puede reproducir debido a restricciones geográficas."
+
+msgctxt "#30589"
+msgid "Live streams"
+msgstr "Emisiones en directo"
 
 # empty strings from id 30584 to 30589
 msgctxt "#30590"
@@ -1209,7 +1221,7 @@ msgstr "PIN de Retrospect incorrecto"
 
 msgctxt "#30597"
 msgid "Resetting the vault will invalidate all existing encrypted values. Are you sure?"
-msgstr "El restablecimiento de la bóveda invalidará todos los valores encriptados existentes. ¿Estás seguro?"
+msgstr "El restablecimiento de la bóveda invalidará todos los valores encriptados existentes. ¿Seguro?"
 
 msgctxt "#30598"
 msgid "Send retrospect.log »"
@@ -1233,7 +1245,7 @@ msgstr "Error al publicar el archivo de registro"
 
 msgctxt "#30603"
 msgid "Retrospect changed add-on ID. To prevent data loss, your user data will now be migrated. After this has been done, please restart Kodi to complete migration. After the restart update any shortcut you had to Retrospect. The Retrospect marked as \"broken\" in \"My add-ons\" can be uninstalled."
-msgstr "Retrospect ha cambiado el ID del add-on. Para evitar la pérdida de datos, ahora se migrarán sus datos de usuario. Una vez hecho esto, por favor reinicie Kodi para completar la migración. Después del reinicio, actualizar cualquier acceso directo que tuviera a Retrospect. El Retrospect marcado como \"roto\" en \"Mis add-ons\" se puede desinstalar."
+msgstr "Retrospect ha cambiado el ID del Addon. Para evitar la pérdida de datos, ahora se migrarán los datos de usuario. Una vez hecho esto, reiniciar Kodi para completar la migración. Después del reinicio, actualizar cualquier acceso directo a Retrospect. El Retrospect marcado como \"roto\" en \"Mis Addons\" se puede desinstalar."
 
 msgctxt "#30604"
 msgid "Clean-up cache and cookies »"
@@ -1241,7 +1253,7 @@ msgstr "Limpiar caché y cookies »"
 
 msgctxt "#30605"
 msgid "Are you sure you want to clean all of Retrospect's cache and cookies? This action cannot be undone."
-msgstr "¿Está seguro de que desea limpiar todo la caché y las cookies de Retrospect? Esta acción no se puede deshacer."
+msgstr "¿Seguro que se quiere limpiar toda la caché y las cookies de Retrospect? Esta acción no se puede deshacer."
 
 msgctxt "#30606"
 msgid "Minimum level for showing notifications"
