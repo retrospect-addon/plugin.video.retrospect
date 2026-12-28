@@ -724,28 +724,43 @@ class Channel(chn_class.Channel):
                 Logger.debug("Found %d TV4 channels on page `%s`", len(channels), page_id)
                 return channels
 
-        # Fall back to the website
+        return self.__get_channels_from_website()
+
+    def __get_channels_from_website(self) -> List[dict]:
+        """ Retrieves the linear channels from the JSON that is embedded in the website. """
+
         channels = {}
         panels = []
         html = UriHandler.open("https://www.tv4play.se/kanaler", no_cache=True)
-        for script in re.findall(
-                r"<script[^>]*application/json[^>]*>(.*?)</script>", html or "", re.DOTALL):
-            try:
-                nodes = [json.loads(script)]
-            except ValueError:
-                continue
-            while nodes:
-                node = nodes.pop()
-                if isinstance(node, list):
-                    nodes += node
-                elif isinstance(node, dict):
-                    nodes += node.values()
-                    node_type = node.get("__typename")
-                    if node_type == "Channel" and node.get("id") and node.get("title"):
-                        channels.setdefault(node["id"], node)
-                    elif node_type in ("LivePanel", "ChannelPanel"):
-                        panels.append(node)
+        for node in self.__get_embedded_nodes(html or ""):
+            node_type = node.get("__typename")
+            if node_type == "Channel" and node.get("id") and node.get("title"):
+                channels.setdefault(node["id"], node)
+            elif node_type in ("LivePanel", "ChannelPanel"):
+                panels.append(node)
         return self.__get_channels_from_panels(panels) or list(channels.values())
+
+    @staticmethod
+    def __get_embedded_nodes(html: str) -> List[dict]:
+        """ Retrieves all JSON objects, including nested ones, from the scripts in a page. """
+
+        nodes = []
+        for script in re.findall(
+                r"<script[^>]*application/json[^>]*>(.*?)</script>", html, re.DOTALL):
+            try:
+                nodes.append(json.loads(script))
+            except ValueError:
+                Logger.debug("Skipping invalid JSON in TV4 page")
+
+        result = []
+        while nodes:
+            node = nodes.pop()
+            if isinstance(node, list):
+                nodes += node
+            elif isinstance(node, dict):
+                nodes += node.values()
+                result.append(node)
+        return result
 
     def __get_channels_from_panels(self, panels: List[dict]) -> List[dict]:
         operations = {"LivePanel": "LivePanel", "ChannelPanel": "Panel"}
