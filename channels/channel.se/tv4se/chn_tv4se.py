@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import json
 import math
-import re
 import time
 from typing import Optional, Union, List, Tuple
 
@@ -19,6 +18,7 @@ from resources.lib.helpers.jsonhelper import JsonHelper
 from resources.lib.helpers.htmlentityhelper import HtmlEntityHelper
 from resources.lib.helpers.languagehelper import LanguageHelper
 from resources.lib.logger import Logger
+from resources.lib.regexer import Regexer
 from resources.lib.retroconfig import Config
 from resources.lib.streams.mpd import Mpd
 from resources.lib.webdialogue import WebDialogue
@@ -93,7 +93,7 @@ class Channel(chn_class.Channel):
              "https://client-gateway.tv4.a2d.tv/graphql?operationName=LivePanel&"],
             name="Panel results", json=True, requires_logon=False,
             parser=["data", "panel", "content", "items"],
-            creator=self.create_api_typed_item)
+            creator=self.create_api_panel_item)
 
         self._add_data_parser(
             "https://client-gateway.tv4.a2d.tv/graphql?operationName=SeasonEpisodes&",
@@ -230,22 +230,22 @@ class Channel(chn_class.Channel):
     def list_live_channels(self, data: str) -> Tuple[str, List[MediaItem]]:
         """ Lists the linear channels, including the programme that is currently on. """
 
-        items: List[MediaItem] = []
-        for channel in self.__get_live_channels():
-            title = channel["title"]
-            programme = self.__get_current_programme(channel)
-            if programme:
-                title = f"{title} - {programme}"
+        # The ID of the page with the channels is not fixed, so look it up in the categories.
+        url, json_data = self.__get_api_query("PageList", {"pageListId": "categories"})
+        categories = FolderItem("Categories", url, content_type=contenttype.TVSHOWS)
+        categories.postJson = json_data
+        pages = [p for p in self.process_folder_list(categories) or [] if "kanal" in p.name.lower()]
+        pages += [self.create_api_page({"id": i, "title": i}) for i in ("kanaler", "channels", "live")]
 
-            item = MediaItem(title, self.__get_video_url(channel["id"]), media_type=mediatype.VIDEO)
-            item.isLive = True
-            item.isGeoLocked = True
-            item.dontGroup = True
-            item.metaData["channel_id"] = channel["id"]
-            self.__set_art(item, channel.get("images"))
-            items.append(item)
+        for page in pages:
+            page_data = UriHandler.open(
+                page.url, additional_headers=self.httpHeaders, json=page.postJson)
+            panels = JsonHelper(page_data).find_dict_by_key("panels")
+            items = self.__list_channels_from_panels(panels or [])
+            if items:
+                return data, items
 
-        return data, items
+        return data, self.__list_channels_from_website()
 
     def fetch_mainlist_pages(self, data: str) -> Tuple[str, List[MediaItem]]:
         items = []
@@ -353,7 +353,8 @@ class Channel(chn_class.Channel):
             item = self.create_api_movie(result_set["movie"])
 
         elif (api_type == "MediaPanel" or api_type == "ClipsPanel" or
-              api_type == "PagePanel" or api_type == "SportEventPanel"):
+              api_type == "PagePanel" or api_type == "SportEventPanel" or
+              api_type == "ChannelPanel"):
             item = self.create_api_panel(result_set)
         elif api_type == "LivePanel":
             item = self.create_api_live_panel(result_set)
@@ -415,6 +416,8 @@ class Channel(chn_class.Channel):
         item.isGeoLocked = True
         item.isPaid = result_set.get("upsell") is not None
         item.isLive = result_set.get("isLiveContent", False)
+        item.metaData["live_start"] = JsonHelper.get_from(result_set, "playableFrom", "isoString")
+        item.metaData["live_end"] = JsonHelper.get_from(result_set, "liveEventEnd", "isoString")
         item.description = result_set.get("synopsis", {}).get("medium", "")
 
         video_info = JsonHelper.get_from(result_set, "video")
@@ -425,6 +428,32 @@ class Channel(chn_class.Channel):
 
         # Playable from
         self.__set_playback_window(item, result_set)
+        return item
+
+    def create_api_panel_item(self, result_set: dict) -> Optional[MediaItem]:
+        # Either a `LivePanelChannelItem` or an item from a `ChannelPanel`, which has no type.
+        if result_set and "channel" in result_set:
+            return self.create_api_channel(result_set["channel"])
+        return self.create_api_typed_item(result_set)
+
+    def create_api_channel(self, result_set: dict) -> Optional[MediaItem]:
+        title = result_set.get("title")
+        if not title:
+            return None
+
+        programme = None
+        for epg_item in result_set.get("epg") or []:
+            if self.__is_on_air(epg_item.get("start"), epg_item.get("end")):
+                programme = epg_item["title"]
+                title = f"{title} - {programme}"
+                break
+
+        item = MediaItem(title, self.__get_video_url(result_set["id"]), media_type=mediatype.VIDEO)
+        item = self.__update_base_typed_item(item, result_set)
+        item.isGeoLocked = True
+        item.isLive = True
+        item.metaData["channel_id"] = result_set["id"]
+        item.metaData["programme"] = programme
         return item
 
     def create_api_series(self, result_set: dict) -> Optional[MediaItem]:
@@ -688,119 +717,62 @@ class Channel(chn_class.Channel):
         item.complete = True
         return item
 
-    def __query(self, operation: str, variables: dict) -> dict:
-        """ Executes an API query without using the cache and returns the `data` part. """
-
-        url, json_data = self.__get_api_query(operation, variables)
-        data = UriHandler.open(
-            url, json=json_data, additional_headers=self.httpHeaders, no_cache=True)
-        try:
-            return json.loads(data).get("data") or {}
-        except (ValueError, AttributeError):
-            Logger.warning("Invalid response for TV4 `%s` query", operation)
-            return {}
-
-    def __get_live_channels(self) -> List[dict]:
-        """ Retrieves the linear channels, including their EPG.
-
-        The ID of the page that holds the channels is not fixed, so look it up in the category
-        list first and then fall back to the data that is embedded in the website.
-        """
-
-        page_list = self.__query("PageList", {"pageListId": "categories"}).get("pageList") or {}
-        page_ids = []
-        for content in page_list.get("content") or []:
-            page = content.get("pageReference") or content.get("staticPage") or {}
-            if "kanal" in (page.get("title") or "").lower():
-                page_ids.append(page["id"])
-
-        for page_id in page_ids + ["kanaler", "channels", "live"]:
-            page = self.__query(
-                "Page", {"pageId": page_id, "input": {"limit": self.__max_page_size, "offset": 0}}
-            ).get("page") or {}
-            channels = self.__get_channels_from_panels(
-                (page.get("content") or {}).get("panels") or [])
-            if channels:
-                Logger.debug("Found %d TV4 channels on page `%s`", len(channels), page_id)
-                return channels
-
-        return self.__get_channels_from_website()
-
-    def __get_channels_from_website(self) -> List[dict]:
-        """ Retrieves the linear channels from the JSON that is embedded in the website. """
-
-        channels = {}
-        panels = []
-        html = UriHandler.open("https://www.tv4play.se/kanaler", no_cache=True)
-        for node in self.__get_embedded_nodes(html or ""):
-            node_type = node.get("__typename")
-            if node_type == "Channel" and node.get("id") and node.get("title"):
-                channels.setdefault(node["id"], node)
-            elif node_type in ("LivePanel", "ChannelPanel"):
-                panels.append(node)
-        return self.__get_channels_from_panels(panels) or list(channels.values())
-
-    @staticmethod
-    def __get_embedded_nodes(html: str) -> List[dict]:
-        """ Retrieves all JSON objects, including nested ones, from the scripts in a page. """
-
-        nodes = []
-        for script in re.findall(
-                r"<script[^>]*application/json[^>]*>(.*?)</script>", html, re.DOTALL):
-            try:
-                nodes.append(json.loads(script))
-            except ValueError:
-                Logger.debug("Skipping invalid JSON in TV4 page")
-
-        result = []
-        while nodes:
-            node = nodes.pop()
-            if isinstance(node, list):
-                nodes += node
-            elif isinstance(node, dict):
-                nodes += node.values()
-                result.append(node)
-        return result
-
-    def __get_channels_from_panels(self, panels: List[dict]) -> List[dict]:
-        operations = {"LivePanel": "LivePanel", "ChannelPanel": "Panel"}
-        channels = {}
+    def __list_channels_from_panels(self, panels: List[dict]) -> List[MediaItem]:
+        items = []
         for panel in panels:
-            operation = operations.get(panel.get("__typename"))
-            if not operation or not panel.get("id"):
+            if panel["__typename"] not in ("ChannelPanel", "LivePanel"):
                 continue
+            panel_item = self.create_api_typed_item(panel)
+            # The current programme changes, so don't cache.
+            panel_item.isLive = True
+            items += self.process_folder_list(panel_item) or []
+        return [i for i in items if "channel_id" in i.metaData]
 
-            result = self.__query(
-                operation, {"panelId": panel["id"], "limit": self.__max_page_size, "offset": 0}
-            ).get("panel") or {}
-            for panel_item in (result.get("content") or {}).get("items") or []:
-                channel = panel_item.get("channel")
-                if channel and channel.get("title"):
-                    channels.setdefault(channel["id"], channel)
-        return list(channels.values())
+    def __list_channels_from_website(self) -> List[MediaItem]:
+        """ Lists the linear channels from the JSON data that is embedded in the website. """
+
+        items = []
+        html = UriHandler.open("https://www.tv4play.se/kanaler", no_cache=True)
+        for script in Regexer.do_regex(
+                r"<script[^>]+application/json[^>]*>([\w\W]+?)</script>", html):
+            website_data = JsonHelper(script)
+            for panel_type in ("ChannelPanel", "LivePanel"):
+                panel = website_data.find_dict_by_key_value("__typename", panel_type)
+                if panel and "id" in panel:
+                    items += self.__list_channels_from_panels([{"title": panel_type, **panel}])
+            if items:
+                return items
+
+            channel = website_data.find_dict_by_key_value("__typename", "Channel")
+            count = 0
+            while channel:
+                items.append(self.create_api_channel(channel))
+                count += 1
+                channel = website_data.find_dict_by_key_value("__typename", "Channel", skip=[count])
+        return [i for i in items if i]
 
     def __update_from_live_episode(self, item: MediaItem) -> MediaItem:
         """ Updates a channel item with the live episode of the current programme.
 
         The linear channels require a subscription, but some of the programmes are also streamed
         live as an episode of their own show, which might be available for the account.
+
+        :param item: The channel item that needs updating.
+
+        :return: The original item, with the streams of the live episode if there is one.
+
         """
 
-        channel_id = item.metaData["channel_id"]
-        channel = next((c for c in self.__get_live_channels() if c["id"] == channel_id), None)
-        programme = self.__get_current_programme(channel) if channel else None
-        if not programme:
-            Logger.warning("No current programme found for channel `%s`", channel_id)
-            return item
-
-        episode_id = self.__find_live_episode(programme)
-        if not episode_id:
+        # The item could be a favourite, so always look up the current programme.
+        channels = self.process_folder_list(FolderItem("Channels", "#channels", contenttype.VIDEOS))
+        programme = next((c.metaData["programme"] for c in channels or []
+                          if c.metaData["channel_id"] == item.metaData["channel_id"]), None)
+        episode = self.__find_live_episode(programme) if programme else None
+        if not episode:
             Logger.warning("No live episode found for `%s`", programme)
             return item
 
-        Logger.info("Using live episode `%s` for `%s`", episode_id, programme)
-        # Update a separate item, so the channel item keeps pointing to the channel.
-        episode = MediaItem(item.name, self.__get_video_url(episode_id), media_type=mediatype.VIDEO)
+        Logger.info("Using live episode %s for %s", episode, item)
         episode = self.update_video_item(episode)
         item.streams = episode.streams
         item.subtitle = episode.subtitle
@@ -808,95 +780,56 @@ class Channel(chn_class.Channel):
         item.complete = episode.complete
         return item
 
-    def __find_live_episode(self, programme: str) -> Optional[str]:
-        """ Finds the ID of the episode of the programme that is currently live. """
+    def __find_live_episode(self, programme: str) -> Optional[MediaItem]:
+        """ Finds the episode of the programme that is currently live. """
 
         # Some EPG titles have a time or subtitle, e.g.: `TV4Nyheterna 19.00`
-        short_title = re.split(r"\s+[-\u2013]\s+|:|\s+\d", programme)[0].strip()
+        short_title = Regexer.do_regex(r"^(.+?)(?:\s+[-\u2013]\s|:|\s+\d|$)", programme)[0]
         shows = []
         for needle in dict.fromkeys([programme, short_title]):
-            if not needle:
-                continue
-            result = self.__query("PanelSearch", {
-                "input": {"query": needle}, "limit": 20, "offset": 0,
-                "shouldFetchMovieSeries": True, "shouldFetchMovieSeriesUpsell": False,
-                "shouldFetchClip": False, "shouldFetchPage": False,
-                "shouldFetchSportEvent": False, "shouldFetchSportEventUpsell": False})
-            search_data = (result.get("panelSearch") or {}).get("data") or {}
-            content = (search_data.get("movieSeries") or {}).get("content") or {}
-            shows = [i["series"] for i in content.get("items") or [] if i.get("series")]
-            shows = [s for s in shows if self.__is_same_title(programme, s.get("title"))]
+            shows = [s for s in self.search_site(needle=needle) or []
+                     if "operationName=ContentDetailsPage&" in s.url
+                     and self.__is_same_title(programme, s.name)]
             if shows:
                 break
 
         # The longest title is the best match.
-        shows.sort(key=lambda s: len(s["title"]), reverse=True)
-        for show in shows[:3]:
-            media = self.__query("ContentDetailsPage", {
-                "mediaId": show["id"], "panelsInput": {"offset": 0, "limit": 20}}).get("media") or {}
-            seasons = [s["seasonId"] for s in media.get("allSeasonLinks") or []]
+        for show in sorted(shows, key=lambda s: len(s.name), reverse=True)[:3]:
+            # Live folders are not cached.
+            show.isLive = True
+            items = self.process_folder_list(show) or []
+            seasons = [i for i in items if i.is_folder]
             # The current season is either at the start or at the end.
-            for season_id in dict.fromkeys(seasons[:2] + seasons[-2:]):
-                live = [e for e in self.__get_season_episodes(season_id) if self.__is_live_now(e)]
-                if live:
-                    return max(live, key=lambda e: e["playableFrom"]["isoString"])["id"]
+            for season in seasons[:2] + seasons[2:][-2:]:
+                season.isLive = True
+                items += self.process_folder_list(season) or []
+
+            episodes = [i for i in items if i.isLive and i.is_playable and self.__is_on_air(
+                i.metaData.get("live_start"), i.metaData.get("live_end"))]
+            if episodes:
+                return max(episodes, key=lambda e: e.metaData["live_start"])
         return None
 
-    def __get_season_episodes(self, season_id: str) -> List[dict]:
-        """ Retrieves the first and last episodes of a season, as the sort order differs. """
-
-        limit = self.__max_page_size * 2
-
-        def fetch(offset: int) -> dict:
-            season = self.__query("SeasonEpisodes", {
-                "seasonId": season_id, "input": {"limit": limit, "offset": offset}}).get("season")
-            return (season or {}).get("episodes") or {}
-
-        result = fetch(0)
-        episodes = result.get("items") or []
-        total = (result.get("pageInfo") or {}).get("totalCount") or 0
-        if total > limit:
-            episodes += fetch(total - limit).get("items") or []
-        return episodes
+    @staticmethod
+    def __is_same_title(programme: str, show: str) -> bool:
+        first, second = ["".join(c for c in t.lower() if c.isalnum()) for t in (programme, show)]
+        if min(len(first), len(second)) < 5:
+            return first == second
+        return first.startswith(second) or second.startswith(first)
 
     @staticmethod
-    def __is_same_title(programme: str, show: Optional[str]) -> bool:
-        first, second = [re.sub(r"[\W_]+", "", (t or "").lower()) for t in (programme, show)]
-        if not first or not second:
-            return False
-        if first == second:
-            return True
-        return min(len(first), len(second)) >= 5 and \
-            (first.startswith(second) or second.startswith(first))
-
-    @staticmethod
-    def __parse_date(value: Optional[str]) -> Optional[datetime.datetime]:
-        try:
-            result = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
-        except (AttributeError, ValueError):
-            return None
-        return result if result.tzinfo else result.replace(tzinfo=pytz.UTC)
-
-    def __get_current_programme(self, channel: dict) -> Optional[str]:
-        now = datetime.datetime.now(tz=pytz.UTC)
-        for programme in channel.get("epg") or []:
-            start = self.__parse_date(programme.get("start"))
-            end = self.__parse_date(programme.get("end"))
-            if start and end and start <= now < end:
-                return programme.get("title")
-        return None
-
-    def __is_live_now(self, episode: dict) -> bool:
-        if not episode.get("isLiveContent"):
+    def __is_on_air(start: Optional[str], end: Optional[str]) -> bool:
+        if not start:
             return False
 
-        now = datetime.datetime.now(tz=pytz.UTC)
-        start = self.__parse_date((episode.get("playableFrom") or {}).get("isoString"))
-        end = self.__parse_date((episode.get("liveEventEnd") or {}).get("isoString"))
-        if not start or start > now:
-            return False
-        # Not all live episodes have an end time.
-        return now < end if end else now - start < datetime.timedelta(hours=6)
+        # isoString=2022-07-27T22:01:00.000Z, with or without the milliseconds.
+        start_time = DateHelper.get_datetime_from_string(start[:19], time_zone="UTC")
+        if end:
+            end_time = DateHelper.get_datetime_from_string(end[:19], time_zone="UTC")
+        else:
+            # Not all live episodes have an end time.
+            end_time = start_time + datetime.timedelta(hours=6)
+        return start_time <= datetime.datetime.now(tz=pytz.UTC) < end_time
 
     def __update_base_typed_item(
             self, item: Union[MediaItem, FolderItem], result_set: dict) -> Union[
