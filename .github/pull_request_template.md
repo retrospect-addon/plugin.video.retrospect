@@ -24,3 +24,13 @@ this PR -->
 
 - [ ] Activity 1
 - [ ] Activity 2
+
+
+### AI assistance / disclosure
+- [ ] No AI tools were used.
+- [ ] AI tools were used to assist with this contribution.
+
+<!-- If applicable, briefly describe how AI was used. -->
+
+By submitting this PR, I confirm that I have reviewed,
+understood, and validated all AI-assisted changes.
