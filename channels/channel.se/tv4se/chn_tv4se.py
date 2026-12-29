@@ -416,8 +416,8 @@ class Channel(chn_class.Channel):
         item.isGeoLocked = True
         item.isPaid = result_set.get("upsell") is not None
         item.isLive = result_set.get("isLiveContent", False)
-        item.metaData["live_start"] = JsonHelper.get_from(result_set, "playableFrom", "isoString")
-        item.metaData["live_end"] = JsonHelper.get_from(result_set, "liveEventEnd", "isoString")
+        item.metaData["live_start"] = (result_set.get("playableFrom") or {}).get("isoString")
+        item.metaData["live_end"] = (result_set.get("liveEventEnd") or {}).get("isoString")
         item.description = result_set.get("synopsis", {}).get("medium", "")
 
         video_info = JsonHelper.get_from(result_set, "video")
