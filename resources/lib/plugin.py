@@ -50,6 +50,9 @@ class Plugin(ActionParser):
             # print the folder structure
             env_ctrl.print_retrospect_settings_and_folders(Config, AddonSettings)
 
+            # Check Widevine CDM compatibility
+            env_ctrl.check_widevine_compatibility(show_notification=True)
+
             # show notification
             XbmcWrapper.show_notification(None, LanguageHelper.get_localized_string(LanguageHelper.StartingAddonId) % (
                 Config.appName,), fallback=False, logger=Logger)

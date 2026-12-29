@@ -20,10 +20,8 @@ except AttributeError:
 from resources.lib.logger import Logger
 from resources.lib.environments import Environments
 from resources.lib.retroconfig import Config
-
-# Only needed if we want to reinstate my own Kodi repository
-# from xbmcwrapper import XbmcWrapper
-# from helpers.languagehelper import LanguageHelper
+from resources.lib.xbmcwrapper import XbmcWrapper
+from resources.lib.helpers.languagehelper import LanguageHelper
 
 
 class EnvController:
@@ -32,6 +30,9 @@ class EnvController:
 
     __CurrentPlatform = None
     __SQLiteEnabled = None
+
+    # Minimum Widevine CDM version known to work with current inputstream.adaptive
+    MIN_WIDEVINE_VERSION = "4.10.3000.0"
 
     def __init__(self, logger=None):
         """Class to determine platform depended stuff
@@ -154,6 +155,67 @@ class EnvController:
         except:
             Logger.error("Error determining Widevine lib path.", exc_info=True)
             return "<error>"
+
+    def check_widevine_compatibility(self, show_notification=True):
+        """ Check if Widevine CDM version is compatible with current inputstream.adaptive.
+
+        Version detection and comparison are delegated to inputstreamhelper. This
+        method only handles the Retrospect specific UI/UX.
+
+        :param bool show_notification: Whether to show a Kodi notification if incompatible
+        :return: True if compatible, False if incompatible or unknown
+        :rtype: bool
+
+        """
+
+        try:
+            import inputstreamhelper
+
+            if not hasattr(inputstreamhelper.Helper, "get_current_wv"):
+                Logger.debug("Installed inputstreamhelper does not support Widevine version detection")
+                return True
+
+            _, version = inputstreamhelper.Helper.get_current_wv()
+            if not version or version == "0":
+                Logger.debug("Unable to determine Widevine CDM version via inputstreamhelper")
+                return True
+
+            minimum = self.MIN_WIDEVINE_VERSION
+            if inputstreamhelper.parse_version(version) < inputstreamhelper.parse_version(minimum):
+                Logger.warning("Widevine CDM version %s is older than recommended minimum %s",
+                               version, minimum)
+
+                if show_notification:
+                    self._show_widevine_update_notification(version)
+
+                return False
+
+            Logger.info("Widevine CDM version %s meets minimum requirement %s", version, minimum)
+            return True
+        except ImportError:
+            Logger.debug("inputstreamhelper is not available")
+            return True
+        except Exception:
+            Logger.warning("Error checking Widevine CDM compatibility", exc_info=True)
+            return True
+
+    def _show_widevine_update_notification(self, current_version):
+        """ Show a notification suggesting Widevine update. """
+
+        try:
+            message = LanguageHelper.get_localized_string(30610)  # "Widevine CDM outdated"
+            if not message or message == "30610":
+                message = f"Widevine CDM v{current_version} may be outdated. Use 'Install Widevine' tool from Retrospect tools menu."
+
+            XbmcWrapper.show_notification(
+                LanguageHelper.get_localized_string(30532),  # "Retrospect"
+                message,
+                icon="warning",
+                time=10000,
+                logger=Logger
+            )
+        except Exception:
+            Logger.error("Error showing Widevine update notification", exc_info=True)
 
     @staticmethod
     def get_platform(return_name=False):
