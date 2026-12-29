@@ -18,6 +18,15 @@ class TestTv4Channel(ChannelTest):
         items = self.channel.process_folder_list(None)
         self.assertGreaterEqual(len(items), 5, "Incorrect number of items in mainlist")
 
+    def test_main_list_has_live_channels(self):
+        items = self.channel.process_folder_list(None)
+        self.assertEqual(1, len([i for i in items if i.url == "#channels"]))
+
+    @unittest.skip(reason="Requires Login")
+    def test_live_channels(self):
+        items = self._test_folder_url("#channels", expected_results=1)
+        self.assertTrue(all(i.isLive for i in items))
+
     def test_program_list(self):
         url = "https://client-gateway.tv4.a2d.tv/graphql?operationName=MediaIndex&"
         data = {"operationName": "MediaIndex", "query": "query MediaIndex($input: MediaIndexListInput!, $genres: [String!]) { mediaIndex(genres: $genres) { overview { letterIndex { letter totalCount } } contentList(input: $input) { __typename items { ... on MediaIndexSeriesItem { __typename letter series { ...SeriesFieldsLight __typename } } ... on MediaIndexMovieItem { __typename letter movie { ...MovieFieldsLight __typename } } } pageInfo { hasMoreForLastLetter totalCount lastLetter nextPageOffset } } } } fragment SeriesFieldsLight on Series { id slug title genres mediaClassification numberOfAvailableSeasons label { ...LabelFields } images { cover2x3 { ...ImageFieldsFull } main16x9Annotated { ...ImageFieldsLight } } parentalRating { ...ParentalRatingFields } trailers { mp4 webm } upsell { tierId } } fragment MovieFieldsLight on Movie { id slug title genres productionYear isLiveContent productionCountries { name } parentalRating { ...ParentalRatingFields } liveEventEnd { isoString } label { ...LabelFields } images { cover2x3 { ...ImageFieldsFull } main16x9Annotated { ...ImageFieldsLight } } playableUntil { readableDistance(type: DAYS_LEFT) } playableFrom { isoString humanDateTime readableDate } trailers { mp4 webm } upsell { tierId } } fragment LabelFields on Label { id airtime announcement recurringBroadcast } fragment ImageFieldsFull on Image { sourceEncoded meta { muteBgColor { hex } } } fragment ImageFieldsLight on Image { sourceEncoded isFallback } fragment ParentalRatingFields on ParentalRating { finland { ageRestriction reason } sweden { ageRecommendation suitableForChildren } }", "variables": {"input": {"letterFilters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "limit": 100, "offset": 0}}}
