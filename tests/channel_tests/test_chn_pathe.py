@@ -14,18 +14,22 @@ class TestPatheChannel(ChannelTest):
     def test_channel_exists(self):
         self.assertIsNotNone(self.channel)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_cinemas(self):
         url = "https://www.pathe.nl/api/cinemas"
         self._test_folder_url(url, expected_results=10)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_cities(self):
         url = "https://www.pathe.nl/api/cities"
         self._test_folder_url(url, expected_results=10)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_shows(self):
         url = "https://www.pathe.nl/api/shows"
         self._test_folder_url(url, expected_results=20)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_shows_per_cinema(self):
         url = "https://www.pathe.nl/api/cinema/pathe-ypenburg/shows"
         self._test_folder_url(url, expected_results=5)
