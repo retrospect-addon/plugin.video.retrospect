@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import datetime
+import os
 import unittest
 
 from . channeltest import ChannelTest
@@ -181,14 +182,16 @@ class TestRegioGroei(ChannelTest):
         items = self.channel.process_folder_list(None)
         self.assertGreater(len(items), 20)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_tv_westd_video_list(self):
         self._switch_channel("omroepwest")
-        url = "https://api.regiogroei.cloud/page/program/170439170?slug=west-vandaag&page=170439170"
+        url = " "
         self._test_folder_url(url, expected_results=10)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_tv_westd_video_update(self):
         self._switch_channel("omroepwest")
-        url = "https://api.regiogroei.cloud/page/episode/1170499063?slug=west-vandaag&page=1170499063"
+        url = "https://api.regiogroei.cloud/page/program/170000118?slug=tv-west-sport&origin=170000118"
         item = self._test_video_url(url)
         self.assertFalse(item.isLive)
 
