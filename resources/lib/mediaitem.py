@@ -578,9 +578,6 @@ class MediaItem:
         if stream.Adaptive and bitrate > 0:
             Adaptive.set_max_bitrate(stream, max_bit_rate=bitrate)
 
-        # Set the actual stream path
-        kodi_item.setPath(path=stream.Url)
-
         # properties of the Part
         for prop in stream.Properties:
             Logger.trace("Adding property: %s", prop)
@@ -608,6 +605,9 @@ class MediaItem:
             kodi_query_string = kodi_query_string.lstrip("&")
             Logger.debug("Adding Kodi Stream parameters: %s\n%s", header_params, kodi_query_string)
             stream_url = "%s|%s" % (stream.Url, kodi_query_string)
+
+        # Set the actual stream path
+        kodi_item.setPath(path=stream_url)
 
         Logger.info("Playing Stream: %s", stream)
         return kodi_item, stream_url
