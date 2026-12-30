@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import datetime
-from typing import Union
+from typing import Union, Optional
 
 from resources.lib import chn_class, contenttype, mediatype
 from resources.lib.helpers.jsonhelper import JsonHelper
@@ -31,42 +31,27 @@ class Channel(chn_class.Channel):
         chn_class.Channel.__init__(self, channel_info)
 
         if self.channelCode == "pathejson":
-            # we need to add headers and stuff for the API
-            # self.UriHandlerOpen = UriHandler.open
-            # UriHandler.open = self.__JsonHandlerOpen
-
             self.baseUrl = "https://www.pathe.nl/api"
-            # set the default headers
-
-            # self.httpHeaders = {
-            #     "X-Client-Token": "03f9f5feb3734c94831a972c932a7007",
-            #     "Accept": "application/json"
-            # }
             self.mainListUri = "https://www.pathe.nl/nl"
+
             self._add_data_parser(self.mainListUri, match_type="Exact", preprocessor=self.extract_ng_state)
             self._add_data_parser("https://www.pathe.nl/api/shows", json=True,
                                   parser=["shows"], creator=self.create_shows)
-
+            self._add_data_parser("https://www.pathe.nl/api/cinemas", json=True,
+                                  parser=[], creator=self.create_cinema)
+            self._add_data_parser("https://www.pathe.nl/api/cinema/", json=True,
+                                  preprocessor=self.add_show_to_cinema,
+                                  parser=[], creator=self.create_cinema_show)
             self._add_data_parser("*", json=True, updater=self.update_video_item)
 
-            # self._add_data_parser("https://connect.pathe.nl/v1/cinemas", json=True,
-            #                       match_type=ParserData.MatchExact,
-            #                       preprocessor=self.add_special_categories,
-            #                       parser=[], creator=self.create_cinema)
-            # self._add_data_parsers(["/movies/nowplaying",
-            #                         "https://connect.pathe.nl/v1/movies/comingsoon/",
-            #                         "https://connect.pathe.nl/v1/specials/movies/"],
-            #                        json=True, match_type=ParserData.MatchEnd,
-            #                        parser=[], creator=self.create_movie)
-            # self._add_data_parser("https://connect.pathe.nl/v1/movies/lists/",
-            #                       json=True, match_type=ParserData.MatchExact,
-            #                       parser=["comingSoon"], creator=self.create_movie)
-            # self._add_data_parser("https://connect.pathe.nl/v1/movies/", json=True,
-            #                       parser=['trailers'], creator=self.create_trailer)
-            # self._add_data_parser("/schedules?date=", json=True,
-            #                       match_type=ParserData.MatchContains,
-            #                       preprocessor=self.get_schedule_data,
-            #                       parser=['movies'], creator=self.create_movie)
+        # https://www.pathe.nl/nl/bioscopen
+        # https://www.pathe.nl/nl/films
+        #
+        # https://www.pathe.nl/api/featured?type=home&language=nl
+        # https://www.pathe.nl/s-schedule/1.0.0/shows/popular?release%5B%5D=coming_soon&limit=30&language=nl
+        # https://www.pathe.nl/api/shows-category-pages/collections/shows?language=nl
+        #
+        # https://www.pathe.nl/api/cinema/pathe-scheveningen/shows?language=nl
 
         elif self.channelCode == "pathe":
             self.mainListUri = "https://www.pathe.nl"
@@ -118,7 +103,66 @@ class Channel(chn_class.Channel):
 
         return ng_state, items
 
-    def create_shows(self, result_set: dict) -> chn_class.CreatorResult:
+    def add_show_to_cinema(self, data: str) -> chn_class.PreProcessorResult:
+        json_data = JsonHelper(data)
+        cinema_shows = json_data.get_value("shows")
+
+        show_data = JsonHelper(UriHandler.open("https://www.pathe.nl/api/shows"))
+        show_info = show_data.get_value("shows")
+
+        results = []
+        for show_id, cinema_show in cinema_shows.items():
+            show = [s for s in show_info if s["slug"] == show_id]
+            if not show:
+                continue
+
+            result = {
+                "show": show[0],
+                "cinema": cinema_show
+            }
+            results.append(result)
+
+        return JsonHelper(results), []
+
+    def create_cinema_show(self, result_set: dict) -> chn_class.CreatorResult:
+        show_item = self.create_shows(result_set["show"])
+        if not show_item:
+            return None
+
+        # Enrich with play times.
+        flags = set()
+        day_info = result_set["cinema"].get("days", {})
+        days = list(day_info.keys())
+        for day, data in day_info.items():
+            flag = data.get("flag", None)
+            if flag:
+                flags.add(flag)
+
+        pre = ""
+
+        if flags:
+            pre = f"[COLOR gold]{', '.join(flags)}[/COLOR]\n\n"
+        if days:
+            day_labels = '\n'.join(days)
+            pre = f"{pre}{day_labels}\n\n"
+
+        show_item.description = f"{pre}{show_item.description or ''}"
+        return show_item
+
+    def create_cinema(self, result_set: dict) -> chn_class.CreatorResult:
+        name = result_set.get("name")
+        slug = result_set.get("slug")
+        if not name or not slug:
+            return None
+
+        url = f"{self.baseUrl}/cinema/{slug}/shows"
+        item = FolderItem(name, url, content_type=contenttype.MOVIES)
+
+        fanart = result_set.get("backdrop")
+        item.set_artwork(fanart=fanart)
+        return item
+
+    def create_shows(self, result_set: dict) -> Optional[MediaItem]:
         title = result_set.get("title")
         slug = result_set.get("slug")
         if not title or not slug:
