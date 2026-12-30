@@ -42,6 +42,9 @@ class Channel(chn_class.Channel):
             self._add_data_parser("https://www.pathe.nl/api/cinema/", json=True,
                                   preprocessor=self.add_show_to_cinema,
                                   parser=[], creator=self.create_cinema_show)
+            self._add_data_parser("https://www.pathe.nl/api/cities", json=True,
+                                  preprocessor=self.add_cinemas_to_cities)
+
             self._add_data_parser("*", json=True, updater=self.update_video_item)
 
         # https://www.pathe.nl/nl/bioscopen
@@ -103,6 +106,42 @@ class Channel(chn_class.Channel):
 
         return ng_state, items
 
+    def add_cinemas_to_cities(self, data: str) -> chn_class.PreProcessorResult:
+        cities = JsonHelper(data).get_value() or []
+        if not cities:
+            return data, []
+
+        cinemas = JsonHelper(UriHandler.open(f"{self.baseUrl}/cinemas")).get_value() or []
+        cinemas_by_slug = {cinema["slug"]: cinema for cinema in cinemas if cinema.get("slug")} or {}
+
+        items = []
+        for city in cities:
+            item = self.create_city(city)
+            if item is None:
+                continue
+            items.append(item)
+
+            city_cinemas = city.get("cinemas", []) or []
+            for cinema_slug in city_cinemas:
+                cinema = cinemas_by_slug.get(cinema_slug)
+                if not cinema:
+                    continue
+
+                cinema_item: Optional[FolderItem] = self.create_cinema(cinema)
+                if cinema_item is not None:
+                    item.items.append(cinema_item)
+
+        return data, items
+
+    def create_city(self, data: dict) -> Optional[FolderItem]:
+        name = data.get("name")
+        slug = data.get("slug")
+        if not name or not slug:
+            return None
+
+        item = FolderItem(name, f"#city/{slug}", content_type=contenttype.FILES)
+        return item
+
     def add_show_to_cinema(self, data: str) -> chn_class.PreProcessorResult:
         json_data = JsonHelper(data)
         cinema_shows = json_data.get_value("shows")
@@ -149,7 +188,7 @@ class Channel(chn_class.Channel):
         show_item.description = f"{pre}{show_item.description or ''}"
         return show_item
 
-    def create_cinema(self, result_set: dict) -> chn_class.CreatorResult:
+    def create_cinema(self, result_set: dict) -> Optional[FolderItem]:
         name = result_set.get("name")
         slug = result_set.get("slug")
         if not name or not slug:
