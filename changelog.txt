@@ -11,3 +11,4 @@ _None_
 * Fixed: NPO Single Videos.
 * Fixed: RegioGroei API issues (See #2006).
 * Fixed: UR Play category listing (See #2007).
+* Fixed: Pathe.nl channel broke.
