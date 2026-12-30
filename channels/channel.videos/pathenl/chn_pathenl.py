@@ -37,6 +37,8 @@ class Channel(chn_class.Channel):
             self._add_data_parser(self.mainListUri, match_type="Exact", preprocessor=self.extract_ng_state)
             self._add_data_parser("https://www.pathe.nl/api/shows", json=True,
                                   parser=["shows"], creator=self.create_shows)
+            self._add_data_parsers(["https://www.pathe.nl/api/cinepass/current-shows", "https://www.pathe.nl/api/featured"],
+                                   json=True, parser=[], creator=self.create_shows)
             self._add_data_parser("https://www.pathe.nl/api/cinemas", json=True,
                                   parser=[], creator=self.create_cinema)
             self._add_data_parser("https://www.pathe.nl/api/cinema/", json=True,
@@ -47,26 +49,9 @@ class Channel(chn_class.Channel):
 
             self._add_data_parser("*", json=True, updater=self.update_video_item)
 
-        # https://www.pathe.nl/nl/bioscopen
-        # https://www.pathe.nl/nl/films
         #
-        # https://www.pathe.nl/api/featured?type=home&language=nl
-        # https://www.pathe.nl/s-schedule/1.0.0/shows/popular?release%5B%5D=coming_soon&limit=30&language=nl
-        # https://www.pathe.nl/api/shows-category-pages/collections/shows?language=nl
-        #
-        # https://www.pathe.nl/api/cinema/pathe-scheveningen/shows?language=nl
+        # https://www.pathe.nl/api/featured
 
-        elif self.channelCode == "pathe":
-            self.mainListUri = "https://www.pathe.nl"
-            self.baseUrl = "https://www.pathe.nl"
-            # setup the main parsing data
-            self.episodeItemRegex = '<li><a[^>]+href="(https://www.pathe.nl/bioscoop/[^"]+)"[^>]+>([^<]+)</a></li>'
-            self.folderItemRegex = r'<li class="tab-item[^>]+>\W+<a[^>]+title="\w+ (\d+) (\w+) (\d+)"[^<]+' \
-                                   r'href="([^#]+)#schedule[^>]*>(\w+)'
-            self.videoItemRegex = r'<div class="schedule-movie">\W+<a[^>]+href="([^#]+)\#[^>]+"[^>]+' \
-                                  r'title="([^"]+)"[^>]+>\W+<div[^>]+>\W+<img[^>]+src="([^"]+)"[^>]+>\W+</div>' \
-                                  r'[\w\W]{0,1500}?<table class="table-schedule">([\w\W]{0,5000}?)</table>'
-            self.mediaUrlRegex = 'file: "(http[^"]+)'
         else:
             raise NotImplementedError("Code %s is not implemented" % (self.channelCode,))
 
@@ -95,7 +80,7 @@ class Channel(chn_class.Channel):
 
             item_url = state_data["u"]
             item_type = item_url.split("/")[-1]
-            if item_type not in ("cinemas", "shows", "featured", "current-shows", "tags", "cities"):
+            if item_type not in ("cinemas", "shows", "featured", "current-shows", "--tags", "cities"):
                 continue
 
             if "shows-category-pages" in item_url:
@@ -203,7 +188,7 @@ class Channel(chn_class.Channel):
 
     def create_shows(self, result_set: dict) -> Optional[MediaItem]:
         title = result_set.get("title")
-        slug = result_set.get("slug")
+        slug = result_set.get("slug") or result_set.get("showSlug")
         if not title or not slug:
             return None
 
@@ -211,7 +196,7 @@ class Channel(chn_class.Channel):
         item = MediaItem(title, url, media_type=mediatype.VIDEO)
         item.content_type = contenttype.MOVIES
 
-        posters = result_set.get("posterPath") or {}
+        posters = result_set.get("posterPath") or result_set.get("poster") or {}
         backgrounds = result_set.get("backgroundPath") or {}
         item.poster = posters.get("lg") or posters.get("md") or self.movie_poster
         item.fanart = backgrounds.get("lg") or backgrounds.get("md") or backgrounds.get("sm") or ""
