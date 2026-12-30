@@ -2,16 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import datetime
+from typing import Union
 
 from resources.lib import chn_class, contenttype, mediatype
+from resources.lib.helpers.jsonhelper import JsonHelper
+from resources.lib.mediaitem import FolderItem
 from resources.lib.mediaitem import MediaItem
-from resources.lib.helpers.datehelper import DateHelper
-from resources.lib.logger import Logger
-from resources.lib.parserdata import ParserData
+from resources.lib.regexer import Regexer
 from resources.lib.textures import TextureHandler
 from resources.lib.urihandler import UriHandler
-from resources.lib.regexer import Regexer
-from resources.lib.helpers.jsonhelper import JsonHelper
 
 
 class Channel(chn_class.Channel):
@@ -36,32 +35,38 @@ class Channel(chn_class.Channel):
             # self.UriHandlerOpen = UriHandler.open
             # UriHandler.open = self.__JsonHandlerOpen
 
-            self.baseUrl = "https://connect.pathe.nl/v1"
+            self.baseUrl = "https://www.pathe.nl/api"
             # set the default headers
-            self.httpHeaders = {
-                "X-Client-Token": "03f9f5feb3734c94831a972c932a7007",
-                "Accept": "application/json"
-            }
-            self.mainListUri = "https://connect.pathe.nl/v1/cinemas"
 
-            self._add_data_parser("https://connect.pathe.nl/v1/cinemas", json=True,
-                                  match_type=ParserData.MatchExact,
-                                  preprocessor=self.add_special_categories,
-                                  parser=[], creator=self.create_cinema)
-            self._add_data_parsers(["/movies/nowplaying",
-                                    "https://connect.pathe.nl/v1/movies/comingsoon/",
-                                    "https://connect.pathe.nl/v1/specials/movies/"],
-                                   json=True, match_type=ParserData.MatchEnd,
-                                   parser=[], creator=self.create_movie)
-            self._add_data_parser("https://connect.pathe.nl/v1/movies/lists/",
-                                  json=True, match_type=ParserData.MatchExact,
-                                  parser=["comingSoon"], creator=self.create_movie)
-            self._add_data_parser("https://connect.pathe.nl/v1/movies/", json=True,
-                                  parser=['trailers'], creator=self.create_trailer)
-            self._add_data_parser("/schedules?date=", json=True,
-                                  match_type=ParserData.MatchContains,
-                                  preprocessor=self.get_schedule_data,
-                                  parser=['movies'], creator=self.create_movie)
+            # self.httpHeaders = {
+            #     "X-Client-Token": "03f9f5feb3734c94831a972c932a7007",
+            #     "Accept": "application/json"
+            # }
+            self.mainListUri = "https://www.pathe.nl/nl"
+            self._add_data_parser(self.mainListUri, match_type="Exact", preprocessor=self.extract_ng_state)
+            self._add_data_parser("https://www.pathe.nl/api/shows", json=True,
+                                  parser=["shows"], creator=self.create_shows)
+
+            self._add_data_parser("*", json=True, updater=self.update_video_item)
+
+            # self._add_data_parser("https://connect.pathe.nl/v1/cinemas", json=True,
+            #                       match_type=ParserData.MatchExact,
+            #                       preprocessor=self.add_special_categories,
+            #                       parser=[], creator=self.create_cinema)
+            # self._add_data_parsers(["/movies/nowplaying",
+            #                         "https://connect.pathe.nl/v1/movies/comingsoon/",
+            #                         "https://connect.pathe.nl/v1/specials/movies/"],
+            #                        json=True, match_type=ParserData.MatchEnd,
+            #                        parser=[], creator=self.create_movie)
+            # self._add_data_parser("https://connect.pathe.nl/v1/movies/lists/",
+            #                       json=True, match_type=ParserData.MatchExact,
+            #                       parser=["comingSoon"], creator=self.create_movie)
+            # self._add_data_parser("https://connect.pathe.nl/v1/movies/", json=True,
+            #                       parser=['trailers'], creator=self.create_trailer)
+            # self._add_data_parser("/schedules?date=", json=True,
+            #                       match_type=ParserData.MatchContains,
+            #                       preprocessor=self.get_schedule_data,
+            #                       parser=['movies'], creator=self.create_movie)
 
         elif self.channelCode == "pathe":
             self.mainListUri = "https://www.pathe.nl"
@@ -79,315 +84,87 @@ class Channel(chn_class.Channel):
 
         # ============== Actual channel setup STARTS here and should be overwritten from derived classes ===============
         self.noImage = "patheimage.png"
+        # pyrefly: ignore [missing-attribute]
         self.movie_poster = TextureHandler.instance().get_texture_uri(self, "patheposter.jpg")
         self.scheduleData = None
 
         # ====================================== Actual channel setup STOPS here =======================================
         return
 
-    def add_special_categories(self, data):
-        """ Adds extra items to the mainlist.
-
-        Accepts an data from the process_folder_list method, BEFORE the items are
-        processed. Allows setting of parameters (like title etc) for the channel.
-        Inside this method the <data> could be changed and additional items can
-        be created.
-
-        :param str data: The retrieve data that was loaded for the current item and URL.
-
-        :return: A tuple of the data and a list of MediaItems that were generated.
-        :rtype: tuple[str|JsonHelper,list[MediaItem]]
-
-        """
+    def extract_ng_state(self, data: Union[str, JsonHelper]) -> chn_class.PreProcessorResult:
+        if not isinstance(data, str):
+            return data, []
 
         items = []
-        extras = {
-            # "Verwacht": "https://connect.pathe.nl/v1/movies/comingsoon/",
-            "Verwacht": "https://connect.pathe.nl/v1/movies/lists/",
-            "Specials": "https://connect.pathe.nl/v1/specials/movies/"
-        }
-        for title, url in extras.items():
-            expected = MediaItem("\a{}".format(title), url)
-            expected.content_type = contenttype.MOVIES
-            expected.dontGroup = True
-            items.append(expected)
 
-        return data, items
+        matches = Regexer.do_regex(r'''<script\b[^>]*\sid\s*=\s*["']ng-state["'][^>]*>(.*?)</script\s*>''', data)
+        ng_state = matches[0] if matches else "{}"
+        ng_json = JsonHelper.loads(ng_state)
 
-    def create_cinema(self, result_set):
-        """ Creates a new MediaItem for an episode.
+        for _, state_data in ng_json.items():
+            if not isinstance(state_data, dict):
+                continue
 
-        This method creates a new MediaItem from the Regular Expression or Json
-        results <result_set>. The method should be implemented by derived classes
-        and are specific to the channel.
+            item_url = state_data["u"]
+            item_type = item_url.split("/")[-1]
+            if item_type not in ("cinemas", "shows", "featured", "current-shows", "tags", "cities"):
+                continue
 
-        :param list[str]|dict[str,str] result_set: The result_set of the self.episodeItemRegex
+            if "shows-category-pages" in item_url:
+                continue
 
-        :return: A new MediaItem of type 'folder'.
-        :rtype: MediaItem|None
+            item = FolderItem(item_type.title().replace("-", " "), item_url, content_type=contenttype.FILES)
+            items.append(item)
 
-        """
+        return ng_state, items
 
-        Logger.trace(result_set)
-        cinema = MediaItem(result_set["name"], "")
-        cinema.thumb = result_set["image"].replace("nocropthumb/[format]/", "")
-        cinema.complete = True
-
-        now_playing_url = "%s/cinemas/%s/movies/nowplaying" % (self.baseUrl, result_set["id"])
-        now_playing = MediaItem("Trailers", now_playing_url)
-        # https://www.pathe.nl/nocropthumb/[format]/gfx_content/bioscoop/foto/pathe.nl_380x218px_amersfoort.jpg
-        now_playing.complete = True
-        now_playing.HttpHeaders = self.httpHeaders
-        now_playing.content_type = contenttype.MOVIES
-        cinema.items.append(now_playing)
-
-        now = datetime.datetime.now()
-        for i in range(0, 10):
-            date = now + datetime.timedelta(days=i)
-            title = "%s-%02d-%02d" % (date.year, date.month, date.day)
-            schedule_url = "%s/cinemas/%s/schedules?date=%s" % (self.baseUrl, result_set["id"], title)
-            schedule = MediaItem("Agenda: %s" % (title,), schedule_url)
-            schedule.complete = True
-            schedule.thumb = cinema.thumb
-            schedule.HttpHeaders = self.httpHeaders
-            cinema.items.append(schedule)
-        return cinema
-
-    def create_movie(self, result_set):
-        """ Creates a MediaItem of type 'folder' using the result_set from the regex.
-
-        This method creates a new MediaItem from the Regular Expression or Json
-        results <result_set>. The method should be implemented by derived classes
-        and are specific to the channel.
-
-        :param list[str]|dict[str,str] result_set: The result_set of the self.episodeItemRegex
-
-        :return: A new MediaItem of type 'folder'.
-        :rtype: MediaItem|None
-
-        """
-
-        Logger.trace(result_set)
-        movie_id = result_set['id']
-        url = "%s/movies/%s" % (self.baseUrl, movie_id)
-        item = MediaItem(result_set["name"], url)
-        item.poster = result_set["thumb"]
-        if item.poster:
-            item.poster = item.poster.replace("nocropthumb/[format]/", "")
-        else:
-            item.poster = self.movie_poster
-        item.complete = True
-        item.HttpHeaders = self.httpHeaders
-
-        if self.scheduleData:
-            Logger.debug("Adding schedule data")
-            schedule_data = [s for s in self.scheduleData if s['movieId'] == movie_id]
-            schedule = ""
-            day = ""
-            for s in schedule_data:
-                start = s['start']
-                day, start = start.split("T")
-                hour, minute, ignore = start.split(":", 2)
-                start = "%s:%s" % (hour, minute)
-
-                end = s['end']
-                ignore, end = end.split("T")
-                hour, minute, ignore = end.split(":", 2)
-                end = "%s:%s" % (hour, minute)
-
-                schedule = "%s%s-%s, " % (schedule, start, end)
-            item.description = "%s\n\n%s: %s" % (item.description, day, schedule.strip(', '))
-
-        item.description = "%s\n\n%s" % (item.description, result_set.get('teaser', ""))
-        if not item.description.endswith('.'):
-            item.description = "%s." % (item.description, )
-
-        if "releaseDate" in result_set:
-            release_date = result_set["releaseDate"].split("T")[0]
-            item.description = "%s\n\nRelease datum: %s" % (item.description, release_date)
-            year, month, day = release_date.split("-")
-            item.set_date(year, month, day)
-
-        # Dates?
-        # date = result_set.get('releaseDate', None)
-        # if date is not None:
-        #     year, month, day = date.split("-")
-        #     item.set_date(year, month, day)
-
-        item.description = item.description.strip()
-        return item
-
-    def create_trailer(self, result_set):
-        """ Creates a MediaItem of type 'video' using the result_set from the regex.
-
-        This method creates a new MediaItem from the Regular Expression or Json
-        results <result_set>. The method should be implemented by derived classes
-        and are specific to the channel.
-
-        If the item is completely processed an no further data needs to be fetched
-        the self.complete property should be set to True. If not set to True, the
-        self.update_video_item method is called if the item is focussed or selected
-        for playback.
-
-        :param list[str]|dict[str,str] result_set: The result_set of the self.episodeItemRegex
-
-        :return: A new MediaItem of type 'video' or 'audio' (despite the method's name).
-        :rtype: MediaItem|None
-
-        """
-
-        Logger.trace(result_set)
-        url = self.parentItem.url
-        item = MediaItem(result_set["caption"], url, "video")
-        item.thumb = result_set["still"].replace("nocropthumb/[format]/", "")
-        if item.thumb:
-            item.thumb = item.thumb.replace(" ", "%20")
-        item.fanart = item.thumb
-        item.add_stream(result_set['filename'])
-        item.complete = True
-        item.HttpHeaders = self.httpHeaders
-        return item
-
-    def get_schedule_data(self, data):
-        """ Performs pre-process actions for data processing.
-
-        Accepts an data from the process_folder_list method, BEFORE the items are
-        processed. Allows setting of parameters (like title etc) for the channel.
-        Inside this method the <data> could be changed and additional items can
-        be created.
-
-        The return values should always be instantiated in at least ("", []).
-
-        :param str data: The retrieve data that was loaded for the current item and URL.
-
-        :return: A tuple of the data and a list of MediaItems that were generated.
-        :rtype: tuple[str|JsonHelper,list[MediaItem]]
-
-        """
-
-        Logger.info("Performing Pre-Processing")
-        items = []
-        json = JsonHelper(data)
-        self.scheduleData = json.get_value("schedules")
-        Logger.debug("Pre-Processing finished")
-        return data, items
-
-    def create_episode_item(self, result_set):
-        """ Creates a new MediaItem for an episode.
-
-        This method creates a new MediaItem from the Regular Expression or Json
-        results <result_set>. The method should be implemented by derived classes
-        and are specific to the channel.
-
-        :param list[str]|dict[str,str] result_set: The result_set of the self.episodeItemRegex
-
-        :return: A new MediaItem of type 'folder'.
-        :rtype: MediaItem|None
-
-        """
-
-        item = MediaItem(result_set[1], result_set[0])
-        item.complete = True
-        return item
-
-    def create_folder_item(self, result_set):
-        """ Creates a MediaItem of type 'folder' using the result_set from the regex.
-
-        This method creates a new MediaItem from the Regular Expression or Json
-        results <result_set>. The method should be implemented by derived classes
-        and are specific to the channel.
-
-        :param list[str]|dict[str,str] result_set: The result_set of the self.episodeItemRegex
-
-        :return: A new MediaItem of type 'folder'.
-        :rtype: MediaItem|None
-
-        """
-
-        Logger.trace(result_set)
-
-        if self.parentItem.url.endswith(str(DateHelper.this_year())):
+    def create_shows(self, result_set: dict) -> chn_class.CreatorResult:
+        title = result_set.get("title")
+        slug = result_set.get("slug")
+        if not title or not slug:
             return None
 
-        url = "%s%s" % (self.baseUrl, result_set[3])
-        name = result_set[4]
+        url = f"https://www.pathe.nl/nl/films/{slug}"
+        item = MediaItem(title, url, media_type=mediatype.VIDEO)
+        item.content_type = contenttype.MOVIES
 
-        item = MediaItem(name.title(), url)
+        posters = result_set.get("posterPath") or {}
+        backgrounds = result_set.get("backgroundPath") or {}
+        item.poster = posters.get("lg") or posters.get("md") or self.movie_poster
+        item.fanart = backgrounds.get("lg") or backgrounds.get("md") or backgrounds.get("sm") or ""
+        item.thumb = backgrounds.get("md") or item.fanart or item.poster
 
-        day = result_set[0]
-        month = result_set[1]
-        month = DateHelper.get_month_from_name(month, "nl", short=False)
-        year = result_set[2]
+        release_date = (result_set.get("releaseAt") or {}).get("NL_NL")
+        if release_date:
+            release = datetime.date.fromisoformat(release_date)
+            item.set_date(release.year, release.month, release.day)
+            item.set_info_label("premiered", release_date)
 
-        item.set_date(year, month, day)
-        item.complete = True
+        duration = result_set.get("duration")
+        if duration:
+            item.set_info_label(MediaItem.LabelDuration, duration * 60)
+
+        directors = [name.strip() for entry in result_set.get("directors") or []
+                     for name in entry.split(",") if name.strip()]
+        cast = [name.strip() for name in (result_set.get("hubbleCasting") or "").split(",") if name.strip()]
+        for label, value in (("genre", result_set.get("genres")), ("director", directors), ("cast", cast)):
+            if value:
+                item.set_info_label(label, value)
+
+        rating = (result_set.get("contentRating") or {}).get("extendedDescription")
+        advisories = [check["description"] for check in result_set.get("cinechecks") or [] if check.get("description")]
+
+        description_lines = []
+        if rating:
+            description_lines.append(rating)
+        description_lines.append("")
+        if advisories:
+            description_lines.append(", ".join(advisories))
+
+        item.description = "\n".join(description_lines)
         return item
 
-    def create_video_item(self, result_set):
-        """ Creates a MediaItem of type 'video' using the result_set from the regex.
-
-        This method creates a new MediaItem from the Regular Expression or Json
-        results <result_set>. The method should be implemented by derived classes
-        and are specific to the channel.
-
-        If the item is completely processed an no further data needs to be fetched
-        the self.complete property should be set to True. If not set to True, the
-        self.update_video_item method is called if the item is focussed or selected
-        for playback.
-
-        :param list[str]|dict[str,str] result_set: The result_set of the self.episodeItemRegex
-
-        :return: A new MediaItem of type 'video' or 'audio' (despite the method's name).
-        :rtype: MediaItem|None
-
-        """
-
-        Logger.trace(result_set)
-
-        if not self.parentItem.url[-1].isdigit():
-            # only video on folders for day
-            return None
-
-        name = result_set[1]
-        url = "%s%s" % (self.baseUrl, result_set[0])
-
-        thumb_url = result_set[2]
-        if not thumb_url.startswith("http"):
-            thumb_url = "%s%s" % (self.baseUrl, thumb_url)
-        # https://www.pathe.nl/gfx_content/posters/clubvansinterklaas3p1.jpg
-        # https://www.pathe.nl/nocropthumb/180x254/gfx_content/posters/clubvansinterklaas3p1.jpg
-        thumb_url = thumb_url.replace("nocropthumb/180x254/", "")
-
-        item = MediaItem(name, url, media_type=mediatype.EPISODE)
-        item.thumb = thumb_url
-
-        # more description stuff
-        # description = "%s\n\n" % (result_set[4],)
-        description = ""
-
-        time_table = result_set[3]
-        time_table_regex = \
-            r'<ul>\W+<li><b>([^<]+)</b></li>\W+<li>\w+ (\d+:\d+)</li>\W+<li>\w+ (\d+:\d+)</li>'
-        bios_set = False
-        for time_table_entry in Regexer.do_regex(time_table_regex, time_table):
-            Logger.trace(time_table_entry)
-
-            bios = time_table_entry[0]
-            if not bios_set:
-                description = "%s%s: " % (description, bios)
-                bios_set = True
-
-            start_time = time_table_entry[1]
-            end_time = time_table_entry[2]
-            description = "%s%s-%s, " % (description, start_time, end_time)
-
-        description = description.strip(', ')
-        item.description = description.strip()
-
-        item.complete = False
-        return item
-
-    def update_video_item(self, item):
+    def update_video_item(self, item: MediaItem) -> MediaItem:
         """ Updates an existing MediaItem with more data.
 
         Used to update none complete MediaItems (self.complete = False). This
@@ -409,18 +186,12 @@ class Channel(chn_class.Channel):
 
         """
 
-        Logger.debug('Starting update_video_item for %s (%s)', item.name, self.channelName)
-
         data = UriHandler.open(item.url)
-        videos = Regexer.do_regex(self.mediaUrlRegex, data)
+        streams = Regexer.do_regex(r'https[^"]+\.mp4', data)
+        if not streams:
+            return item
 
-        fanart = Regexer.do_regex(r'<div class="visual-image">\W+<img src="([^"]+)"', data)
-        if fanart:
-            item.fanart = fanart[0]
-
-        for video in videos:
-            Logger.trace(video)
-            item.add_stream(video)
-
+        stream = item.add_stream(streams[0])
+        stream.HttpHeaders["referer"] = "https://www.pathe.nl/"
         item.complete = True
         return item
