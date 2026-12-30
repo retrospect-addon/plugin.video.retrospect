@@ -6,6 +6,7 @@ from typing import Union, Optional
 
 from resources.lib import chn_class, contenttype, mediatype
 from resources.lib.helpers.jsonhelper import JsonHelper
+from resources.lib.helpers.languagehelper import LanguageHelper
 from resources.lib.mediaitem import FolderItem
 from resources.lib.mediaitem import MediaItem
 from resources.lib.regexer import Regexer
@@ -163,12 +164,17 @@ class Channel(chn_class.Channel):
                 flags.add(flag)
 
         pre = ""
+        if days:
+            weekdays = LanguageHelper.get_days_list()
+            day_labels = []
+            for day in days:
+                weekday = datetime.date.fromisoformat(day).weekday()
+                day_labels.append(f"{weekdays[weekday]} {day}")
+            day_lines = "\n".join(day_labels)
+            pre = f"{day_lines}\n\n"
 
         if flags:
-            pre = f"[COLOR gold]{', '.join(flags)}[/COLOR]\n\n"
-        if days:
-            day_labels = '\n'.join(days)
-            pre = f"{pre}{day_labels}\n\n"
+            pre = f"{pre}[COLOR gold]{', '.join(flags)}[/COLOR]\n\n"
 
         show_item.description = f"{pre}{show_item.description or ''}"
         return show_item

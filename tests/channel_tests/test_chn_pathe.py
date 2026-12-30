@@ -34,6 +34,7 @@ class TestPatheChannel(ChannelTest):
         url = "https://www.pathe.nl/api/cinema/pathe-ypenburg/shows"
         self._test_folder_url(url, expected_results=5)
 
+    @unittest.skipIf("CI" in os.environ, "Skipping because API is blocked for GitHub.")
     def test_trailer(self):
         url = "https://www.pathe.nl/nl/films/disney-s-hexed-nl-54465"
         self._test_video_url(url)
